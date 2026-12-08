@@ -1,0 +1,3423 @@
+{
+ "baterias": {
+  "arquetipos": {
+   "analitica_pipeline": {
+    "nombre": "Analitica o pipeline de datos",
+    "pruebas": [
+     "esquema",
+     "conciliacion de totales",
+     "reproducibilidad",
+     "calidad de datos"
+    ],
+    "reglas": [
+     "idempotencia",
+     "compatibilidad_hacia_atras",
+     "nunca_inventar_dato"
+    ]
+   },
+   "aprendizaje": {
+    "nombre": "Laboratorio de aprendizaje",
+    "pruebas": [
+     "bateria minima de P1 o P2 con tope P2",
+     "sin datos restringidos"
+    ],
+    "reglas": []
+   },
+   "consola_operativa": {
+    "nombre": "Consola o herramienta de apoyo a decisiones operativas",
+    "pruebas": [
+     "exacta frente a parcial",
+     "ventana de vigencia con reloj inyectado",
+     "cortar la fuente de datos compartida",
+     "escritura denegada al usuario de consulta",
+     "bitacora",
+     "paridad entre funciones duplicadas",
+     "instalador en el sistema destino real"
+    ],
+    "reglas": [
+     "veredicto_determinista",
+     "vigencia_por_ventana",
+     "modo_degradado",
+     "solo_admin_escribe",
+     "append_only",
+     "compatibilidad_hacia_atras"
+    ]
+   },
+   "herramienta_desarrollo": {
+    "nombre": "Herramienta de desarrollo o CLI",
+    "pruebas": [
+     "caracterizacion contra casos reales",
+     "misma entrada mismo informe",
+     "el cerebro se audita a si mismo",
+     "propone y no aplica"
+    ],
+    "reglas": [
+     "idempotencia",
+     "compatibilidad_hacia_atras",
+     "nunca_inventar_dato"
+    ]
+   },
+   "herramienta_estudio": {
+    "nombre": "Herramienta de estudio sin conexion",
+    "pruebas": [
+     "migracion de localStorage",
+     "repaso espaciado SM-2 determinista",
+     "funciona sin conexion",
+     "teclado y contraste"
+    ],
+    "reglas": [
+     "compatibilidad_hacia_atras",
+     "nunca_inventar_dato"
+    ]
+   },
+   "repositorio_datos": {
+    "nombre": "Repositorio de datos de referencia",
+    "pruebas": [
+     "validacion de esquema",
+     "fuente ciclo y verificacion en cada registro",
+     "nada restringido en lo publicable",
+     "importar dos veces no duplica",
+     "la automatizacion propone y no aplica"
+    ],
+    "reglas": [
+     "nunca_inventar_dato",
+     "vigencia_por_ventana",
+     "idempotencia"
+    ]
+   },
+   "servicio_multiusuario": {
+    "nombre": "Servicio multiusuario con datos sensibles",
+    "pruebas": [
+     "roles y permisos",
+     "aislamiento entre usuarios",
+     "cifrado interoperable",
+     "limites de tasa",
+     "migraciones",
+     "restauracion de un respaldo",
+     "modelo de amenazas y ASVS",
+     "carga"
+    ],
+    "reglas": [
+     "solo_admin_escribe",
+     "append_only",
+     "idempotencia"
+    ]
+   },
+   "simulador": {
+    "nombre": "Simulador o sistema de tiempo real",
+    "pruebas": [
+     "determinismo con semilla y reloj controlado",
+     "escenarios dorados contra la fuente documentada",
+     "grabar y reproducir sesiones",
+     "latencia medida",
+     "cada comportamiento cita su fuente",
+     "validacion con usuarios reales del dominio"
+    ],
+    "puertas_extra": [
+     "PU-12",
+     "PU-13"
+    ],
+    "reglas": [
+     "veredicto_determinista",
+     "modo_degradado",
+     "frontera_ia_determinista"
+    ]
+   }
+  },
+  "etiquetas": {
+   "datos_restringidos": [
+    "nada restringido en el repositorio ni en lo publicable",
+    "cada dato con fuente y ciclo"
+   ],
+   "datos_sensibles": [
+    "sin datos personales en logs ni en el repo"
+   ],
+   "integra_externos": [
+    "contratos",
+    "tiempos de espera",
+    "fallos simulados"
+   ],
+   "multiusuario": [
+    "roles y permisos",
+    "aislamiento entre usuarios"
+   ],
+   "persistencia_navegador": [
+    "migracion de localStorage o IndexedDB",
+    "funciona sin conexion"
+   ],
+   "pipeline_datos": [
+    "esquema",
+    "idempotencia",
+    "reproducibilidad"
+   ],
+   "servicio_en_nube": [
+    "prueba de humo del despliegue",
+    "rollback",
+    "plan de infraestructura"
+   ],
+   "usa_ia_en_producto": [
+    "evaluaciones",
+    "inyeccion de instrucciones",
+    "frontera IA/determinista"
+   ]
+  },
+  "perfil": {
+   "P1": {
+    "entrega": "E1",
+    "manuales": [
+     "README"
+    ],
+    "pruebas": [
+     "carga sin errores",
+     "funcion principal"
+    ],
+    "reglas": "opcional, de 0 a 3"
+   },
+   "P2": {
+    "entrega": "E1",
+    "manuales": [
+     "operacion",
+     "modificacion"
+    ],
+    "pruebas": [
+     "pruebas por funcion"
+    ],
+    "reglas": "obligatorias si hay logica de negocio"
+   },
+   "P3": {
+    "entrega": "E2",
+    "humano": "liberacion aprobada por una persona",
+    "manuales": [
+     "operacion",
+     "contingencia",
+     "diagnostico"
+    ],
+    "pruebas": [
+     "pruebas por funcion",
+     "migracion desde la version anterior",
+     "cobertura medida"
+    ],
+    "reglas": "obligatorias con matriz regla-prueba"
+   },
+   "P4": {
+    "entrega": "E3",
+    "humano": "liberacion aprobada por una persona; PR firmado; verificador independiente",
+    "manuales": [
+     "operacion",
+     "contingencia",
+     "diagnostico",
+     "modificacion"
+    ],
+    "pruebas": [
+     "pruebas por funcion",
+     "migracion desde la version anterior",
+     "cobertura medida",
+     "pruebas de las pruebas",
+     "validacion operacional con usuarios reales"
+    ],
+    "reglas": "obligatorias con evidencia independiente"
+   }
+  }
+ },
+ "biblioteca": {
+  "disenos": [
+   {
+    "estado": "validado",
+    "etiquetas": {
+     "accesibilidad": [
+      "contraste_aa",
+      "nunca_solo_color",
+      "teclado",
+      "objetivo_44"
+     ],
+     "densidad": "media",
+     "entorno": [
+      "luz_baja",
+      "oficina",
+      "mixto",
+      "movil"
+     ],
+     "plataforma": [
+      "web",
+      "consola_windows",
+      "movil"
+     ],
+     "sin_conexion": true,
+     "temas": [
+      "oscuro",
+      "claro",
+      "ambos"
+     ],
+     "tipo_interfaz": [
+      "consola_densa_monitoreo",
+      "estudio_aprendizaje",
+      "formulario_registro",
+      "panel_tablero"
+     ]
+    },
+    "id": "base-ui",
+    "nombre": "Base de UI"
+   },
+   {
+    "estado": "borrador",
+    "etiquetas": {
+     "accesibilidad": [
+      "contraste_aa",
+      "nunca_solo_color",
+      "teclado",
+      "objetivo_44"
+     ],
+     "densidad": "alta",
+     "entorno": [
+      "luz_baja",
+      "oficina",
+      "mixto"
+     ],
+     "plataforma": [
+      "web",
+      "consola_windows"
+     ],
+     "sin_conexion": true,
+     "temas": [
+      "oscuro",
+      "claro",
+      "ambos"
+     ],
+     "tipo_interfaz": [
+      "consola_densa_monitoreo",
+      "panel_tablero"
+     ]
+    },
+    "id": "panel",
+    "nombre": "Panel"
+   }
+  ],
+  "packs": [
+   "colorimetria",
+   "contraste",
+   "daltonismo",
+   "densidad",
+   "identificadores",
+   "luz_baja",
+   "movimiento_reducido",
+   "regresion_visual",
+   "tamanos",
+   "teclado"
+  ],
+  "piezas": [
+   {
+    "estado": "validado",
+    "id": "VER-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Veredicto solo por coincidencia exacta; lo parcial solo sugiere",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "VER-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Encontrado en otro día: decir cuál y desde cuándo vale",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "VER-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Lista de excepciones en color propio con fecha y autor",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "VER-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Resultado verificado por una persona con texto propio y corrección visible",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "BUS-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Sugerencias por contenido (desde 2 caracteres, máx. 8, «Hay N más») y estado neutro mientras solo hay sugerencias",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "BUS-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Búsqueda con filtros de ruta (origen, destino o tramo)",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "BUS-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "«No encontrado» que ofrece la acción siguiente con el dato ya puesto; 3.7: envío en línea desde el buscador (Enter envía, día Hoy/Mañana, botón táctil)",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "EST-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Un solo reloj de antigüedad («hace X») que se repinta solo",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "EST-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Bloque «Siguiente»: lo de mañana ya cargado con cuenta regresiva y entrada en vigencia sola a la hora fija",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "EST-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Vigencia por turno en lugar de horas fijas; 3.7: vigencia simple 0000–2359 con marcas de turno y siglas de relevo",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "EST-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Marca de última revisión manual con aviso por antigüedad",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "UI-05",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Hora local y UTC juntas; formato de fecha único del proyecto",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "COL-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Cola de pendientes → verificados, con corrección compacta, origen y salida por tiempo",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "COL-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Horario del que resuelve: fuera de horario, pendientes «en espera» sin alarmas y un solo aviso al abrir",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "FRM-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Formulario corto: obligatorios con asterisco rojo, opcionales marcados, Ctrl Enter",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "FRM-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Validación al escribir (mayúsculas, solo letras/números, longitud, rango horario)",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DAT-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Publicador único que convierte la fuente (PDF) en un JSON por fecha en carpeta compartida; lectura tolerante de versiones nuevas del documento",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DAT-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Comparar con lo publicado (+N/−N) y alertar si es igual o viejo",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DAT-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Buzón: los lectores escriben solo en una subcarpeta, un archivo por elemento; el publicador lo recoge",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DAT-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Retención por días y limpieza por periodo",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DAT-05",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Importación automática desde una carpeta conocida (Descargas) con filtro por nombre",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DAT-06",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Compatibilidad hacia atrás: archivos nuevos opcionales, migración explícita",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DAT-07",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Carga automática por eventos del sistema (observador de carpeta), sin permisos de administrador: archivo → carpeta de entrada en segundos, autoprueba, estado y registro, «Probar ahora»",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "OPS-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Archivo de latido de versión (`ping.js`) con recarga automática",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "OPS-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Copia local + falla en dos niveles (ámbar al reconectar, rojo en contingencia) + salida automática al volver la red + importación manual",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "OPS-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Señal de cada pantalla y órdenes del administrador",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "OPS-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Detectar el administrador abierto dos veces (archivo de presencia), avisar sin bloquear; en otra PC queda en consulta",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "OPS-05",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Estado de conexión de cada equipo (conectada · inactiva · sin señal), agrupado por equipo, con ficha de 24 h y cortes mayores a un umbral al registro",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "UI-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Distribución sin desplazar la página en las resoluciones reales",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "UI-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Vista esencial y vista completa; «Más» con cajón por pestañas",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "UI-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Deshacer y papelera en lugar de confirmar todo; cancelar por inactividad",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "UI-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Lo desplegado vuelve solo a su estado a los N min",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "UI-06",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Contrato de diseño, tokens, 4 temas oscuros + claro, colores de estado fijos",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "UI-07",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Atajos Ctrl + letra con lista visible",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "UI-08",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Tokens semánticos en un solo archivo y catálogo visual generado del CSS real",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "AVI-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Avisos por importancia (color + icono + texto), duración por tipo, agrupación y parpadeo según urgencia",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "AVI-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Aviso de resolución solo a quien lo pidió",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "AVI-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Aviso programado a hora elegida y mensaje a todas las pantallas",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "TRZ-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Siglas por turno (máx. 2), obligatorias en acciones que cambian el veredicto",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "TRZ-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Bitácora mensual permanente y sin pérdidas",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "TRZ-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Estadísticas e informe de turno con exportes (Excel, PDF, .md)",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "CFG-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Configuración por grupos: lo de la PC libre, lo que afecta a otros con clave 🔒 y bitácora",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "CFG-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Guardar y cargar la configuración en un archivo",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "PRD-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Notas rápidas con hora/alarma, completadas y paso al siguiente turno; 3.7: acomodo automático",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "PRD-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Documento de apoyo del personal (horario) leído del PDF con sus colores, visor a pantalla completa, comparación de siglas y reemplazo por versión con lista de cambios",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "SEG-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Claves guardadas solo como huella (PBKDF2); superusuario por huella",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "SEG-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Lectores solo leen; un único escritor; permisos de carpeta por rol",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "SEG-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Bibliotecas de terceros revisadas por CVE; quitar las que no se usan; un PDF manipulado no ejecuta código (`isEvalSupported:false`)",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "SEG-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Huella invisible de entrega y código ofuscado",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "ENT-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "HTML autocontenido, sin servidor ni internet",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "ENT-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Instalador `.bat` con respaldo `.bak`, verificación byte a byte y «Volver a la versión anterior»",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "ENT-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Guía y propuesta para IT (riesgo, infraestructura, escalabilidad)",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "ENT-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Entrega protegida en un solo comando: versiones coinciden, build, ofuscar, huella, zip con solo lo necesario, verificación de la huella y suma de control",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "QA-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Pruebas automáticas con Playwright, incluidas las visuales",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "QA-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Autoprueba después de publicar",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "QA-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Prueba del sistema desde la app (conexión, peso de datos)",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "QA-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Auditoría de contraste en todos los temas (tokens y texto visible de la página real, en cada versión), batería de mal uso, prueba solo con teclado y de distribución en tres tamaños, validación final de 7 pruebas",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "QA-05",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Probar el script de instalación o automatización con el intérprete real (por ejemplo PowerShell), no solo revisarlo",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DOC-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Manual de usuario y técnico (PDF + interactivo) con colorimetría",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DOC-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Calibración con maquetas funcionales sobre la app real y lista maestra",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "DOC-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Comparativa entre la versión inicial y la actual con método explícito (dimensiones, pesos y origen de cada cifra)",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "candidato",
+    "id": "MOD-01",
+    "justificacion": null,
+    "nombre": "Repetición espaciada SM-2 (actualizar, completar registros antiguos, peso y selección ponderada)",
+    "proyectos": 1,
+    "tipo": "modulos"
+   },
+   {
+    "estado": "candidato",
+    "id": "MOD-02",
+    "justificacion": null,
+    "nombre": "Almacén sobre localStorage con respaldo en memoria, exportar e importar y validación del respaldo",
+    "proyectos": 1,
+    "tipo": "modulos"
+   },
+   {
+    "estado": "candidato",
+    "id": "MOD-03",
+    "justificacion": null,
+    "nombre": "Índice de coincidencia exacta con sugerencias aparte (el veredicto sale solo de lo exacto)",
+    "proyectos": 1,
+    "tipo": "modulos"
+   },
+   {
+    "estado": "borrador",
+    "id": "MAQ-01",
+    "justificacion": null,
+    "nombre": "Demo del diseño Panel (glass, paneles 1 a 5, acento doble)",
+    "proyectos": 0,
+    "tipo": "maquetas"
+   },
+   {
+    "estado": "validado",
+    "id": "MAQ-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Catálogo visual de la base de interfaz (tokens, cinco temas, estados)",
+    "proyectos": 0,
+    "tipo": "maquetas"
+   },
+   {
+    "estado": "candidato",
+    "id": "FIX-01",
+    "justificacion": null,
+    "nombre": "Intake de ejemplo de un proyecto pequeño y personal (P1)",
+    "proyectos": 1,
+    "tipo": "fixtures"
+   },
+   {
+    "estado": "candidato",
+    "id": "FIX-02",
+    "justificacion": null,
+    "nombre": "Intake de ejemplo de un proyecto multiusuario y operativo (P3)",
+    "proyectos": 1,
+    "tipo": "fixtures"
+   },
+   {
+    "estado": "validado",
+    "id": "FIX-03",
+    "justificacion": "dos_proyectos",
+    "nombre": "133 casos dorados del motor (respuestas y salida esperada) para verificar el gemelo JS",
+    "proyectos": 2,
+    "tipo": "fixtures"
+   },
+   {
+    "estado": "validado",
+    "id": "DEC-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Persistencia en localStorage",
+    "proyectos": 0,
+    "tipo": "decisiones"
+   },
+   {
+    "estado": "validado",
+    "id": "DEC-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Un HTML autocontenido que funciona sin servidor ni conexión",
+    "proyectos": 0,
+    "tipo": "decisiones"
+   },
+   {
+    "estado": "validado",
+    "id": "DEC-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Vite solo como herramienta de desarrollo; el entregable sigue siendo un HTML",
+    "proyectos": 0,
+    "tipo": "decisiones"
+   },
+   {
+    "estado": "validado",
+    "id": "DEC-04",
+    "justificacion": "norma",
+    "nombre": "Repositorios privados por defecto; un repo que pasa a público expone su historial",
+    "proyectos": 0,
+    "tipo": "decisiones"
+   },
+   {
+    "estado": "validado",
+    "id": "DEC-05",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "La automatización propone y una persona decide",
+    "proyectos": 0,
+    "tipo": "decisiones"
+   },
+   {
+    "estado": "validado",
+    "id": "DEC-06",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Un cambio en JSON o en localStorage nunca pierde datos del usuario (migración explícita y probada)",
+    "proyectos": 0,
+    "tipo": "decisiones"
+   },
+   {
+    "estado": "validado",
+    "id": "DEC-07",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "El modelo propone y el motor decide",
+    "proyectos": 0,
+    "tipo": "decisiones"
+   },
+   {
+    "estado": "validado",
+    "id": "DEC-08",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Un motor canónico en Python y un gemelo JS verificado con casos dorados que Python genera",
+    "proyectos": 1,
+    "tipo": "decisiones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-01",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Revisión visual sobre la app real, en oscuro y claro y desde el celular, antes de programar y de subir",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-02",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Lista maestra de calibración con lo aprobado congelado y verificado antes de cada entrega",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-03",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Pruebas que miden lo visual (geometría real, resoluciones, tamaños de letra, cada tema)",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Todo cambio de diseño se revisa en oscuro y en claro; los estilos de un tema se limitan a ese tema",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-05",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Se cambia solo lo pedido; si algo más se mueve se avisa antes de entregar",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-06",
+    "justificacion": "fallo_real",
+    "nombre": "El CI no es la PC local; toda dependencia de build o release se declara",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-07",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Commit y push solo con autorización del autor; mientras tanto zip y bundle",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-08",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Versión nueva si algo cambia después de entregar; no se reutiliza un número",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-09",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "La entrega protegida u ofuscada pasa la misma batería de pruebas que la normal",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-10",
+    "justificacion": "fallo_real",
+    "nombre": "Las pruebas que importan una librería que el CI no instala solo fallan en el CI; el workflow declara lo que las pruebas importan y se reproduce en un clon limpio con la versión de Python del CI",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-11",
+    "justificacion": "fallo_real",
+    "nombre": "Una prueba que depende de la fecha de hoy caduca; la fecha sale de hoy o se inyecta",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "validado",
+    "id": "LEC-12",
+    "justificacion": "fallo_real",
+    "nombre": "Un script de inicio que escribe en localStorage en cada carga hace perder el almacenamiento al recargar; se siembra una vez",
+    "proyectos": 1,
+    "tipo": "lecciones"
+   },
+   {
+    "estado": "candidato",
+    "id": "DOC-01",
+    "justificacion": null,
+    "nombre": "Instalador y actualizador con copia de respaldo (.bak) para equipos sin permisos de instalación",
+    "proyectos": 1,
+    "tipo": "documentos"
+   },
+   {
+    "estado": "candidato",
+    "id": "DOC-02",
+    "justificacion": null,
+    "nombre": "LEEME de entrega con versión, contenido y cómo volver atrás",
+    "proyectos": 1,
+    "tipo": "documentos"
+   },
+   {
+    "estado": "candidato",
+    "id": "DOC-03",
+    "justificacion": null,
+    "nombre": "Guía para el área de TI (qué se instala, dónde, qué no hace, cómo se quita)",
+    "proyectos": 1,
+    "tipo": "documentos"
+   },
+   {
+    "estado": "validado",
+    "id": "AUT-01",
+    "justificacion": "dos_proyectos",
+    "nombre": "pb.py: ci, salud, docs, release y publicar (el kit de cada proyecto)",
+    "proyectos": 3,
+    "tipo": "automatizaciones"
+   },
+   {
+    "estado": "candidato",
+    "id": "AUT-02",
+    "justificacion": null,
+    "nombre": "Generar el Playbook y su catálogo desde controles.yaml (Markdown, JSON, SVG y PDF)",
+    "proyectos": 1,
+    "tipo": "automatizaciones"
+   },
+   {
+    "estado": "candidato",
+    "id": "AUT-03",
+    "justificacion": null,
+    "nombre": "Medidor de salud de playbook y cerebro-playbook (workflow Salud)",
+    "proyectos": 1,
+    "tipo": "automatizaciones"
+   },
+   {
+    "estado": "candidato",
+    "id": "AUT-04",
+    "justificacion": null,
+    "nombre": "Detector de repositorios nuevos (workflow semanal)",
+    "proyectos": 1,
+    "tipo": "automatizaciones"
+   },
+   {
+    "estado": "candidato",
+    "id": "AUT-05",
+    "justificacion": null,
+    "nombre": "Release automática por versión sin empujar etiquetas",
+    "proyectos": 1,
+    "tipo": "automatizaciones"
+   },
+   {
+    "estado": "candidato",
+    "id": "AUT-06",
+    "justificacion": null,
+    "nombre": "CI de una app de un solo HTML (instalar, probar, construir, prueba de humo sin conexión, auditoría)",
+    "proyectos": 1,
+    "tipo": "automatizaciones"
+   },
+   {
+    "estado": "candidato",
+    "id": "AUT-07",
+    "justificacion": null,
+    "nombre": "CI de pruebas de Python con sus dependencias declaradas",
+    "proyectos": 1,
+    "tipo": "automatizaciones"
+   }
+  ],
+  "piezas_por_tipo": {
+   "automatizaciones": 7,
+   "decisiones": 8,
+   "documentos": 3,
+   "fixtures": 3,
+   "funciones": 61,
+   "lecciones": 12,
+   "maquetas": 2,
+   "modulos": 3,
+   "terminologia": 0
+  }
+ },
+ "catalogo": {
+  "estados_control": {
+   "cumplido": {
+    "descripcion": "Hay evidencia que lo respalda",
+    "valor_brecha": 0
+   },
+   "no_aplica": {
+    "descripcion": "Se excluye del cálculo; requiere motivo",
+    "valor_brecha": null
+   },
+   "parcial": {
+    "descripcion": "Existe pero está incompleto",
+    "valor_brecha": 0.5
+   },
+   "pendiente": {
+    "descripcion": "Sin evidencia",
+    "valor_brecha": 1
+   },
+   "saltado_justificado": {
+    "descripcion": "Solo para controles que advierten: se omite con motivo y fecha de revisión",
+    "valor_brecha": 0.25
+   }
+  },
+  "estimacion": {
+   "ajuste_por_ia": 1.0,
+   "base_horas_por_fase": {
+    "complejo": {
+     "F0": 12,
+     "F1": 16,
+     "F2": 30,
+     "F3": 8,
+     "F4": 140,
+     "F5": 60,
+     "F6": 24,
+     "F7": 12
+    },
+    "estandar": {
+     "F0": 4,
+     "F1": 6,
+     "F2": 10,
+     "F3": 3,
+     "F4": 40,
+     "F5": 16,
+     "F6": 8,
+     "F7": 4
+    },
+    "micro": {
+     "F0": 1,
+     "F1": 1,
+     "F2": 1,
+     "F3": 0.5,
+     "F4": 8,
+     "F5": 3,
+     "F6": 1,
+     "F7": 1
+    }
+   },
+   "calendario": "semanas = horas / horas_semana_disponibles",
+   "calibracion": "factor = mediana(horas_reales / horas_estimadas) de los últimos proyectos cerrados del mismo tamaño; se aplica a la estimación siguiente. Se muestra siempre el nivel de confianza (baja, media o alta) junto al rango",
+   "confianza": {
+    "alta": "3 o más cerrados y la razón real/estimado de los últimos varía como máximo x1,3 entre el menor y el mayor: se usa el rango estrecho",
+    "baja": "Menos de 3 proyectos cerrados del mismo tamaño: se usa el rango sin historial",
+    "media": "3 o más proyectos cerrados del mismo tamaño: se calibra y se usa el rango con historial"
+   },
+   "dedicacion_referencia_horas_semana": 30,
+   "dispersion_maxima_alta": 1.3,
+   "formula": "horas = suma(base_horas_por_fase[tamaño]) x multiplicador_perfil x (1 + suma(incrementos de etiquetas)) x (1 + reserva) x ajuste_por_ia",
+   "incremento_por_etiqueta": {
+    "aprendizaje": 0.0,
+    "datos_restringidos": 0.1,
+    "datos_sensibles": 0.2,
+    "emula_sistema_de_tercero": 0.15,
+    "entradas_no_confiables": 0.15,
+    "integra_externos": 0.2,
+    "multiusuario": 0.25,
+    "operacional_critico": 0.15,
+    "persistencia_navegador": 0.05,
+    "pipeline_datos": 0.3,
+    "rendimiento_medido": 0.1,
+    "servicio_en_nube": 0.2,
+    "tiempo_real": 0.2,
+    "ui_compleja": 0.15,
+    "usa_agentes": 0.1,
+    "usa_github": 0.05,
+    "usa_ia_en_producto": 0.25
+   },
+   "multiplicador_perfil": {
+    "P1": 1.0,
+    "P2": 1.25,
+    "P3": 1.6,
+    "P4": 2.2
+   },
+   "nota_ajuste_por_ia": "No se asume aceleración hasta tener datos propios; la calibración lo reflejará.",
+   "proyectos_para_calibrar": 3,
+   "rango_alta_confianza": {
+    "maximo": 1.2,
+    "minimo": 0.9
+   },
+   "rango_con_historial": {
+    "maximo": 1.3,
+    "minimo": 0.85
+   },
+   "rango_sin_historial": {
+    "maximo": 1.6,
+    "minimo": 0.75
+   },
+   "reserva": 0.2,
+   "salida": [
+    "horas_minimo",
+    "horas_probable",
+    "horas_maximo",
+    "semanas",
+    "fecha_estimada",
+    "supuestos"
+   ],
+   "si_hay_fecha_limite": "Si la fecha no cabe en el rango probable, advertir y proponer recortar alcance en este orden: Could, Should, pulido, funciones del Must que no cierren el flujo",
+   "supuestos_de_los_calendarios_por_tamano": "perfil P1, sin etiquetas, 30 horas por semana",
+   "tope_incremento_etiquetas": 1.0,
+   "unidad": "horas de esfuerzo efectivo",
+   "valores_iniciales": "Propuestas a calibrar con los primeros proyectos cerrados"
+  },
+  "etiquetas": {
+   "aprendizaje": "Proyecto de aprendizaje (stack libre, con tope de perfil P2 y sin datos restringidos) (candidata)",
+   "datos_restringidos": "Maneja documentos o datos de uso restringido de una organización (cartas acuerdo, manuales internos, datos operativos) que no deben hacerse públicos",
+   "datos_sensibles": "Maneja datos personales, de salud, financieros u otros que no deben filtrarse",
+   "emula_sistema_de_tercero": "Emula o reproduce el comportamiento de un sistema de un tercero (candidata)",
+   "entradas_no_confiables": "Procesa archivos o entradas de origen no confiable (candidata)",
+   "integra_externos": "Se conecta con APIs, servicios o sistemas de terceros",
+   "multiusuario": "Más de una persona usa el sistema con datos compartidos",
+   "operacional_critico": "Una falla afecta operaciones, seguridad física o decisiones importantes",
+   "persistencia_navegador": "Guarda datos en el navegador (localStorage o IndexedDB)",
+   "pipeline_datos": "Ingesta, transforma o almacena datos para analítica",
+   "rendimiento_medido": "Tiene objetivos de rendimiento que hay que medir (candidata)",
+   "servicio_en_nube": "El proyecto corre o guarda datos en un servicio en la nube (de cualquier proveedor)",
+   "tiempo_real": "Responde en tiempo real o con latencia acotada (candidata)",
+   "ui_compleja": "Interfaz con muchas vistas o interacciones densas (candidata)",
+   "usa_agentes": "Se construye o se opera con agentes de IA que ejecutan tareas (candidata)",
+   "usa_github": "El proyecto se aloja y automatiza en GitHub (repositorio, CI, versiones y publicación)",
+   "usa_ia_en_producto": "El producto usa modelos de IA o LLM para funcionar"
+  },
+  "etiquetas_orden": [
+   "multiusuario",
+   "datos_sensibles",
+   "persistencia_navegador",
+   "usa_ia_en_producto",
+   "integra_externos",
+   "pipeline_datos",
+   "operacional_critico",
+   "datos_restringidos",
+   "usa_github",
+   "servicio_en_nube",
+   "ui_compleja",
+   "aprendizaje",
+   "usa_agentes",
+   "rendimiento_medido",
+   "entradas_no_confiables",
+   "tiempo_real",
+   "emula_sistema_de_tercero"
+  ],
+  "fases": [
+   {
+    "actividad": "Clasificar (perfil, tamaño, etiquetas), investigar la tecnología y redactar el brief de una página",
+    "archivos": "sistema_playbook.html (Nuevo proyecto), PROJECT_BRIEF.md",
+    "automatizacion": "asistido",
+    "compuerta": "El aprobador puede decir sí o no leyendo el brief en 5 minutos",
+    "corto": "Discovery",
+    "entrada": "Idea y respuestas del intake",
+    "entregable": "Project Brief",
+    "humano": "Aprobar o rechazar el brief (sí o no)",
+    "id": "F0",
+    "nombre": "Discovery e investigación tecnológica",
+    "responsable": "Franco decide; Claude redacta",
+    "si_falla": "Si el brief no se lee en 5 minutos, se reduce el alcance. Si el verificador no abre, usa las plantillas del Anexo A y el prompt manual."
+   },
+   {
+    "actividad": "Definir el MVP (Must, Should, Could), requisitos medibles e historias con criterios",
+    "archivos": "MVP_V0.md",
+    "automatizacion": "asistido",
+    "compuerta": "Todo Must cabe en el plazo con 20% de reserva",
+    "corto": "MVP",
+    "entrada": "Brief aprobado",
+    "entregable": "Alcance, MVP y criterios",
+    "humano": "Aceptar el alcance del MVP",
+    "id": "F1",
+    "nombre": "Definición de producto y MVP",
+    "responsable": "Franco decide; Claude propone",
+    "si_falla": "Si los Must no caben con 20% de reserva, se recorta en este orden: Could, Should, pulido, funciones que no cierren el flujo."
+   },
+   {
+    "actividad": "Arquitectura, modelo de datos, estados, amenazas de una página y decisiones caras (ADR)",
+    "archivos": "ARCHITECTURE.md, DATOS.md, THREAT_MODEL.md, ADRs.md",
+    "automatizacion": "asistido",
+    "compuerta": "Se sabe dónde vive cada dato, quién lo ve, qué pasa si falla y cómo crece",
+    "corto": "Diseño",
+    "entrada": "MVP aprobado",
+    "entregable": "Arquitectura, datos, estados y ADRs",
+    "humano": "Aprobar cada ADR",
+    "id": "F2",
+    "nombre": "Diseño y arquitectura",
+    "responsable": "Claude diseña; Franco decide los ADR",
+    "si_falla": "Si un dato no tiene dueño o falta el modo degradado, no se pasa a planificar; la duda queda en PROJECT_STATE.md."
+   },
+   {
+    "actividad": "Backlog, sprint, Definition of Ready y de Done, casos de prueba",
+    "archivos": "BACKLOG.md, PROJECT_STATE.md",
+    "automatizacion": "asistido",
+    "compuerta": "Cada historia se puede probar sin preguntar nada más",
+    "corto": "Planificación",
+    "entrada": "Diseño aprobado",
+    "entregable": "Backlog, sprint y PROJECT_STATE.md",
+    "humano": "Priorizar el backlog",
+    "id": "F3",
+    "nombre": "Planificación",
+    "responsable": "Claude prepara; Franco prioriza",
+    "si_falla": "Si una historia no se puede probar sin preguntar más, vuelve a F1 o F2 para completarla."
+   },
+   {
+    "actividad": "Construir en incrementos pequeños con pruebas, escaneo de secretos y revisión del código generado",
+    "archivos": "LECTURA_DEL_CODIGO.md, CI (pruebas y escaneo)",
+    "automatizacion": "automatico_y_asistido",
+    "compuerta": "Cumple la Definition of Done",
+    "corto": "Desarrollo",
+    "entrada": "Sprint planificado",
+    "entregable": "Incremento funcionando",
+    "humano": "Leer el código que generó la IA (F4-06)",
+    "id": "F4",
+    "nombre": "Desarrollo",
+    "responsable": "Claude escribe; Franco lee el código",
+    "si_falla": "Si una prueba falla no se integra. Si el CI cae, corre las pruebas en local (npm run verificar o pb.py ci) y anótalo en PROJECT_STATE.md."
+   },
+   {
+    "actividad": "Pruebas completas, revisión de seguridad por temas (ASVS) y casos de abuso",
+    "archivos": "ASVS_NIVEL1.md, REVISION_ADVERSARIAL.md, EVIDENCIA_CONTROLES.md",
+    "automatizacion": "automatico_y_asistido",
+    "compuerta": "Reglas críticas y criterios de aceptación verificados, sin hallazgos críticos",
+    "corto": "Calidad",
+    "entrada": "Incremento que cumple el Done",
+    "entregable": "Pruebas y escaneos aprobados",
+    "humano": "Revisar los hallazgos; en P4, revisión independiente (F5-11)",
+    "id": "F5",
+    "nombre": "Calidad y seguridad",
+    "responsable": "Claude ejecuta; Franco revisa hallazgos",
+    "si_falla": "Un hallazgo crítico bloquea la liberación (No liberar). Si un escaneo no corre, se corre a mano y se adjunta la salida como evidencia."
+   },
+   {
+    "actividad": "Respaldo y restauración probados, ruta de liberación, publicación y modo degradado",
+    "archivos": "RUNBOOK.md, CHANGELOG.md, workflows de GitHub (si usa_github)",
+    "automatizacion": "automatico_y_asistido",
+    "compuerta": "Se probó restaurar y revertir; el aprobador conoce el modo degradado",
+    "corto": "Despliegue",
+    "entrada": "Versión que pasó calidad y seguridad",
+    "entregable": "Versión liberada con contingencia",
+    "humano": "Aprobar la liberación en P3 y P4; probar la restauración",
+    "id": "F6",
+    "nombre": "Despliegue y operación",
+    "responsable": "Automático en P1 y P2; Franco aprueba en P3 y P4",
+    "si_falla": "Revertir a la versión anterior (RUNBOOK.md). Si la publicación automática falla, copia el archivo a mano. Si el tag da 403, lo crea el workflow Release, no una sesión de Claude."
+   },
+   {
+    "actividad": "Aceptación, retrospectiva, medición real y plan de mantenimiento con fecha de revisión",
+    "archivos": "PROJECT_STATE.md, CHANGELOG.md, verificador (pestaña Vigencia)",
+    "automatizacion": "manual",
+    "compuerta": "Hay responsable nombrado y fecha de la primera revisión",
+    "corto": "Cierre",
+    "entrada": "Versión en uso",
+    "entregable": "Aceptación, retro y plan de mantenimiento",
+    "humano": "Nombrar responsable y fecha de la primera revisión",
+    "id": "F7",
+    "nombre": "Cierre y mejora continua",
+    "responsable": "Franco",
+    "si_falla": "Sin responsable y fecha de primera revisión el proyecto no se cierra; queda como en operación sin dueño y el semáforo de vigencia lo muestra."
+   }
+  ],
+  "intake": [
+   {
+    "decide": [
+     "nombre"
+    ],
+    "id": "nombre",
+    "pregunta": "¿Cómo se llama el proyecto?",
+    "tipo": "texto"
+   },
+   {
+    "decide": [
+     "borrador del brief"
+    ],
+    "id": "objetivo",
+    "pregunta": "¿Qué quieres lograr y para quién?",
+    "tipo": "texto"
+   },
+   {
+    "decide": [
+     "modo (crear o auditar)"
+    ],
+    "id": "situacion",
+    "opciones": [
+     {
+      "texto": "Nuevo",
+      "valor": "nuevo"
+     },
+     {
+      "texto": "Ya existe",
+      "valor": "existente"
+     }
+    ],
+    "pregunta": "¿Es un proyecto nuevo o ya existe?",
+    "tipo": "opcion"
+   },
+   {
+    "decide": [
+     "etiqueta multiusuario"
+    ],
+    "id": "usuarios",
+    "opciones": [
+     {
+      "texto": "Solo yo",
+      "valor": "solo_yo"
+     },
+     {
+      "etiquetas": [
+       "multiusuario"
+      ],
+      "texto": "De 2 a 10",
+      "valor": "de_2_a_10"
+     },
+     {
+      "etiquetas": [
+       "multiusuario"
+      ],
+      "texto": "Más de 10",
+      "valor": "mas_de_10"
+     }
+    ],
+    "pregunta": "¿Cuántas personas lo usarán?",
+    "tipo": "opcion"
+   },
+   {
+    "decide": [
+     "tamaño"
+    ],
+    "id": "roles",
+    "opciones": [
+     {
+      "texto": "Uno",
+      "valor": "uno"
+     },
+     {
+      "texto": "De 2 a 3",
+      "valor": "de_2_a_3"
+     },
+     {
+      "texto": "Más de 3",
+      "valor": "mas_de_3"
+     }
+    ],
+    "pregunta": "¿Cuántos tipos distintos de usuario (roles) habrá?",
+    "tipo": "opcion"
+   },
+   {
+    "decide": [
+     "etiqueta datos_sensibles"
+    ],
+    "id": "datos",
+    "opciones": [
+     {
+      "texto": "Ninguno o públicos",
+      "valor": "ninguno_o_publicos"
+     },
+     {
+      "texto": "Internos",
+      "valor": "internos"
+     },
+     {
+      "etiquetas": [
+       "datos_sensibles"
+      ],
+      "texto": "Personales o sensibles (salud, financieros...)",
+      "valor": "personales_o_sensibles"
+     },
+     {
+      "etiquetas": [
+       "datos_sensibles"
+      ],
+      "texto": "Críticos para una operación",
+      "valor": "criticos"
+     },
+     {
+      "etiquetas": [
+       "datos_restringidos"
+      ],
+      "texto": "De uso restringido de una organización (cartas acuerdo, manuales internos, datos operativos)",
+      "valor": "restringidos"
+     }
+    ],
+    "pregunta": "¿Qué datos maneja?",
+    "tipo": "opcion"
+   },
+   {
+    "decide": [
+     "perfil",
+     "etiqueta operacional_critico"
+    ],
+    "id": "impacto",
+    "opciones": [
+     {
+      "texto": "Nada importante",
+      "valor": "nada"
+     },
+     {
+      "texto": "Una molestia",
+      "valor": "molestia"
+     },
+     {
+      "texto": "Pérdida de datos o retraso del trabajo",
+      "valor": "perdida_o_retraso"
+     },
+     {
+      "etiquetas": [
+       "operacional_critico"
+      ],
+      "texto": "Afecta decisiones u operaciones",
+      "valor": "afecta_decisiones"
+     },
+     {
+      "etiquetas": [
+       "operacional_critico"
+      ],
+      "texto": "Puede afectar la seguridad de personas o una operación crítica",
+      "valor": "afecta_seguridad_u_operacion"
+     }
+    ],
+    "pregunta": "Si falla o da un resultado equivocado, ¿qué pasa?",
+    "tipo": "opcion"
+   },
+   {
+    "decide": [
+     "etiqueta persistencia_navegador",
+     "etiqueta servicio_en_nube"
+    ],
+    "id": "donde_corre",
+    "opciones": [
+     {
+      "etiquetas": [
+       "persistencia_navegador"
+      ],
+      "texto": "En mi equipo, guardando datos en el navegador",
+      "valor": "navegador_local"
+     },
+     {
+      "texto": "Servidor interno",
+      "valor": "servidor_interno"
+     },
+     {
+      "etiquetas": [
+       "servicio_en_nube"
+      ],
+      "texto": "Nube",
+      "valor": "nube"
+     },
+     {
+      "texto": "Aún no lo sé",
+      "valor": "aun_no_se"
+     }
+    ],
+    "pregunta": "¿Dónde correrá?",
+    "tipo": "opcion"
+   },
+   {
+    "decide": [
+     "etiqueta integra_externos",
+     "tamaño"
+    ],
+    "id": "integraciones",
+    "pregunta": "¿Se conecta con otros sistemas, APIs o servicios de terceros?",
+    "si_etiquetas": [
+     "integra_externos"
+    ],
+    "tipo": "si_no"
+   },
+   {
+    "decide": [
+     "etiqueta usa_ia_en_producto"
+    ],
+    "id": "usa_ia",
+    "pregunta": "¿El producto usará IA o modelos de lenguaje para funcionar?",
+    "si_etiquetas": [
+     "usa_ia_en_producto"
+    ],
+    "tipo": "si_no"
+   },
+   {
+    "decide": [
+     "etiqueta pipeline_datos",
+     "perfil",
+     "tamaño"
+    ],
+    "id": "datos_acumulados",
+    "pregunta": "¿Procesará o analizará datos acumulados (pipelines, analítica)?",
+    "si_etiquetas": [
+     "pipeline_datos"
+    ],
+    "tipo": "si_no"
+   },
+   {
+    "decide": [
+     "tamaño"
+    ],
+    "id": "funciones",
+    "opciones": [
+     {
+      "texto": "De 1 a 3",
+      "valor": "de_1_a_3"
+     },
+     {
+      "texto": "De 4 a 10",
+      "valor": "de_4_a_10"
+     },
+     {
+      "texto": "Más de 10",
+      "valor": "mas_de_10"
+     }
+    ],
+    "pregunta": "¿Cuántas funciones principales tendrá?",
+    "tipo": "opcion"
+   },
+   {
+    "decide": [
+     "calendario de la estimación"
+    ],
+    "id": "horas_semana",
+    "pregunta": "¿Cuántas horas por semana puedes dedicarle?",
+    "tipo": "numero"
+   },
+   {
+    "decide": [
+     "advertencia si no cabe en la estimación"
+    ],
+    "id": "fecha_limite",
+    "pregunta": "¿Hay una fecha límite? (opcional)",
+    "tipo": "fecha"
+   },
+   {
+    "decide": [
+     "módulo investigacion_mercado"
+    ],
+    "id": "investigacion_mercado",
+    "pregunta": "¿Quieres incluir una investigación de mercado? (opcional)",
+    "tipo": "si_no"
+   },
+   {
+    "decide": [
+     "etiqueta usa_github",
+     "módulo automatizacion_github"
+    ],
+    "id": "usa_github",
+    "pregunta": "¿Usarás GitHub para este proyecto? (opcional; si no respondes, es No)",
+    "si_etiquetas": [
+     "usa_github"
+    ],
+    "tipo": "si_no"
+   }
+  ],
+  "perfiles": {
+   "P1": {
+    "ejemplos": "scripts, calculadoras, herramientas de estudio, prototipos",
+    "nombre": "Personal / experimental",
+    "rigor": "alcance, Git, pruebas básicas, documentación básica"
+   },
+   "P2": {
+    "ejemplos": "aplicaciones web, herramientas de equipo, sistemas administrativos",
+    "nombre": "Producto estándar",
+    "rigor": "P1 + requisitos formales, arquitectura, autenticación y roles, staging, despliegue estructurado"
+   },
+   "P3": {
+    "ejemplos": "analítica, integraciones, plataformas con datos compartidos",
+    "nombre": "Plataforma de datos / sistema empresarial",
+    "rigor": "P2 + gobierno y calidad de datos, auditoría, observabilidad, recuperación ante desastres, gestión de cambios"
+   },
+   "P4": {
+    "ejemplos": "apoyo a decisiones operacionales, simuladores, sistemas de seguridad operacional",
+    "nombre": "Operacional / alto impacto",
+    "rigor": "P3 + identificación de peligros, factores humanos, validación operacional, revisión independiente"
+   }
+  },
+  "reglas_perfil": {
+   "regla": "El perfil final es el mayor de los mínimos que se cumplan.",
+   "reglas": [
+    {
+     "cuando": {
+      "impacto": [
+       "nada",
+       "molestia"
+      ]
+     },
+     "perfil_minimo": "P1"
+    },
+    {
+     "cuando": {
+      "impacto": [
+       "perdida_o_retraso"
+      ]
+     },
+     "perfil_minimo": "P2"
+    },
+    {
+     "cuando": {
+      "impacto": [
+       "afecta_decisiones"
+      ]
+     },
+     "perfil_minimo": "P3"
+    },
+    {
+     "cuando": {
+      "impacto": [
+       "afecta_seguridad_u_operacion"
+      ]
+     },
+     "perfil_minimo": "P4"
+    },
+    {
+     "cuando": {
+      "etiquetas_todas": [
+       "multiusuario",
+       "datos_sensibles"
+      ]
+     },
+     "perfil_minimo": "P2"
+    },
+    {
+     "cuando": {
+      "etiquetas_alguna": [
+       "pipeline_datos"
+      ]
+     },
+     "perfil_minimo": "P3"
+    }
+   ]
+  },
+  "reglas_tamano": {
+   "base_por_funciones": {
+    "de_1_a_3": "micro",
+    "de_4_a_10": "estandar",
+    "mas_de_10": "complejo"
+   },
+   "minimos": [
+    {
+     "cuando": {
+      "roles": [
+       "mas_de_3"
+      ]
+     },
+     "tamano_minimo": "estandar"
+    },
+    {
+     "cuando": {
+      "etiquetas_alguna": [
+       "integra_externos",
+       "pipeline_datos"
+      ]
+     },
+     "tamano_minimo": "estandar"
+    }
+   ],
+   "regla": "El tamaño final es el mayor entre el base y los mínimos que se cumplan."
+  },
+  "tamanos": {
+   "complejo": {
+    "ejemplo": "plataforma o simulador",
+    "semanas": "6 a 12 o más"
+   },
+   "estandar": {
+    "ejemplo": "aplicación con varios roles",
+    "semanas": "2 a 4"
+   },
+   "micro": {
+    "dias": "2 a 5",
+    "ejemplo": "herramienta de estudio, calculadora"
+   },
+   "nota": "Son rangos de planificación, no compromisos de entrega. El tamaño fija el calendario; el perfil fija los controles.",
+   "programa": {
+    "asignacion": "manual",
+    "ejemplo": "simulador o plataforma con varios componentes de ciclo propio",
+    "planificacion": "Se planifica por subproyectos (cada uno con su estimación como `complejo`); el programa no se estima como un solo bloque. El motor nunca lo asigna solo; lo declara la persona.",
+    "semanas": "12 o más"
+   }
+  },
+  "tipos_evidencia": [
+   "archivo",
+   "enlace",
+   "nota",
+   "captura",
+   "prueba_ejecutada",
+   "registro_automatico"
+  ]
+ },
+ "contratos": {
+  "aceptacion": {
+   "campos": {
+    "firma": "quien firma y si es independiente del constructor (C28)",
+    "negativo": "exige observacion y decision para liberar en P3+",
+    "puerta": "PU-25",
+    "resultado": "positivo, negativo, no_aplica o no_probado"
+   },
+   "descripcion": "docs/aceptacion/casos.json y vX.Y.Z.json (C43G, kit 1.8.0): casos con id estable y resultados por version; los genera `pb.py aceptacion`.",
+   "esquema": 1
+  },
+  "clasificacion": {
+   "descripcion": "Salida de la clasificacion: perfil, tamano, etiquetas y su justificacion; la calcula el motor, nunca un modelo.",
+   "esquema": 1
+  },
+  "metricas": {
+   "campos": {
+    "fase": "F0 a F7 o meta",
+    "fecha": "AAAA-MM-DD",
+    "fuente_tokens": "medido, estimado o no_disponible",
+    "horas": "numero > 0 y <= 24",
+    "modelo": "texto o null",
+    "nota": "hasta 140 caracteres, sin secretos",
+    "proveedor": "texto o null",
+    "tokens": "entero o null",
+    "v": "entero, siempre 1"
+   },
+   "descripcion": ".playbook/metricas.jsonl (M1, C42): una linea JSON por registro; solo se agrega; sin contenido de conversaciones.",
+   "esquema": 1
+  },
+  "respuestas": {
+   "descripcion": "Respuestas del intake 4.0: un objeto {id_de_pregunta: valor}; los ids salen de `intake`.",
+   "esquema": 1
+  }
+ },
+ "controles": [
+  {
+   "desde": "P1",
+   "esfuerzo_h": 3.0,
+   "evidencia": "PROJECT_BRIEF.md con: el problema en 2 líneas y una métrica de éxito; roles y nombre del aprobador; perfil, tamaño y etiquetas justificados; tabla de datos con su nivel (público, interno, sensible, crítico); y material real en docs/material",
+   "fase": "F0",
+   "id": "F0-01",
+   "peso": 3,
+   "sc": "SC-0",
+   "severidad": "bloquea",
+   "titulo": "Project Brief completo: problema y métrica, usuarios y aprobador, clasificación, datos y material real"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 1,
+   "evidencia": "Sección del brief con restricciones, dependencias solicitadas y el nombre de quien mantendrá el sistema",
+   "fase": "F0",
+   "id": "F0-07",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Restricciones no negociables, dependencias externas y responsable de mantenimiento definidos"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 2,
+   "evidencia": "RISK_REGISTER.md con los 5 riesgos principales",
+   "fase": "F0",
+   "id": "F0-09",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Registro de riesgos inicial con probabilidad, impacto y respuesta"
+  },
+  {
+   "desde": "P4",
+   "esfuerzo_h": 2,
+   "evidencia": "Sección Intended use del brief",
+   "fase": "F0",
+   "id": "F0-10",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Uso previsto y limitaciones operacionales declarados"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 3,
+   "evidencia": "INVENTARIO.md con el estado real del proyecto",
+   "fase": "F0",
+   "id": "F0-11",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Proyecto existente: inventario de lo que hace, quién lo usa, dónde corre, qué datos toca y qué falla hoy"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 2.5,
+   "evidencia": "Sección MVP y 'no haremos' en el brief; prioridad de cada función",
+   "fase": "F1",
+   "id": "F1-01",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "MVP definido como el flujo completo más pequeño que da valor, con exclusiones y funciones priorizadas (MoSCoW)"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 8.5,
+   "evidencia": "PRD corto con rendimiento, disponibilidad, seguridad y usabilidad cuantificados; historias Must con criterios verificables; sección de seguridad con al menos 3 casos de abuso",
+   "fase": "F1",
+   "id": "F1-03",
+   "peso": 3,
+   "sc": "SC-0",
+   "severidad": "bloquea",
+   "titulo": "Requisitos funcionales, no funcionales y de seguridad con metas medibles y criterios de aceptación (dado/cuando/entonces)"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 12.0,
+   "evidencia": "docs/ARCHITECTURE.md y docs/DATOS.md con diagramas, diccionario (tipo, sensibilidad, dueño, retención), máquina de estados con transiciones prohibidas, formato de exportación (CSV, JSON o PDF) y plan de migraciones con compatibilidad hacia atrás",
+   "fase": "F2",
+   "id": "F2-01",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Arquitectura documentada: contexto y componentes (C4 1 y 2), modelo y diccionario de datos, estados, exportación abierta y plan de migraciones"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 2,
+   "evidencia": "Carpeta docs/adr con contexto, decisión, alternativas y consecuencias",
+   "fase": "F2",
+   "id": "F2-04",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "ADR por cada decisión cara de cambiar, incluidas las excepciones al estándar"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 5.0,
+   "evidencia": "docs/THREAT_MODEL.md: activos, fronteras de confianza y amenazas; y una nota con dónde viven los secretos, quién los rota y qué permisos tiene cada rol y servicio",
+   "fase": "F2",
+   "id": "F2-05",
+   "peso": 3,
+   "sc": "SC-1",
+   "severidad": "bloquea",
+   "titulo": "Modelo de amenazas de una página (STRIDE) con gestión de secretos y mínimo privilegio definidos"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 3,
+   "evidencia": "Función de exportar/importar, campo schemaVersion y aviso visible",
+   "fase": "F2",
+   "id": "F2-07",
+   "peso": 3,
+   "severidad": "bloquea",
+   "si": "persistencia_navegador",
+   "titulo": "Persistencia en el navegador con exportación e importación, versión de esquema y advertencia de borrado"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 2,
+   "evidencia": "Procedimiento manual de respaldo en el RUNBOOK",
+   "fase": "F2",
+   "id": "F2-08",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Modo degradado definido: qué se hace si el sistema falla"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 4,
+   "evidencia": "Contrato de datos y política de migración",
+   "fase": "F2",
+   "id": "F2-10",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Contratos de datos, versionado de esquemas y migraciones con compatibilidad hacia atrás"
+  },
+  {
+   "desde": "P4",
+   "esfuerzo_h": 8,
+   "evidencia": "Operational Risk Assessment con carga cognitiva, prevención de errores y trazabilidad",
+   "fase": "F2",
+   "id": "F2-12",
+   "independiente": "obligatoria",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Peligros identificados, riesgo operacional evaluado y factores humanos considerados"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 5.0,
+   "evidencia": "PROJECT_STATE.md actualizado al cerrar cada sesión (meta, trabajo en curso, pendientes y siguiente paso); desde P2, BACKLOG.md con historias listas y la lista DoD; desde P3, deuda técnica con fecha de revisión; si el autor aprueba diseño, frases o vocabulario, docs/CALIBRACION.md con lo aprobado marcado como congelado y verificado punto por punto antes de cada entrega",
+   "fase": "F3",
+   "id": "F3-02",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "PROJECT_STATE.md al día en cada sesión, con una meta clara y un solo trabajo en curso (WIP = 1); desde P2, backlog con Definition of Ready y Definition of Done; desde P3, deuda técnica con fecha de revisión"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 2.0,
+   "evidencia": "Historial de commits; rama principal protegida desde P2; README, CHANGELOG y manual al día; el commit y el push se hacen solo con autorización del autor (mientras tanto, entrega en zip y bundle)",
+   "fase": "F4",
+   "id": "F4-01",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Repositorio Git con commits pequeños y descriptivos, y la documentación actualizada en el mismo cambio"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Hook pre-commit o paso de CI que escanea secretos; si usa GitHub, registro en PROJECT_STATE.md del alcance de cada token, su vencimiento y dónde se guarda",
+   "fase": "F4",
+   "id": "F4-02",
+   "peso": 3,
+   "sc": "SC-2",
+   "severidad": "bloquea",
+   "titulo": "Sin secretos ni datos reales en el repositorio, con escaneo automático; tokens con el mínimo permiso y nunca en el chat"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 3,
+   "evidencia": "Estructura de carpetas y configuración de linter",
+   "fase": "F4",
+   "id": "F4-04",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Capas separadas (datos, lógica, interfaz) y código limpio con formato y linter automáticos"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 2,
+   "evidencia": "Registro de revisión o comentarios en el cambio; en proyectos con interfaz, revisión visual del autor sobre la app real construida (captura publicada como artifact, en oscuro y en claro) antes de programar un cambio de diseño y antes de subir",
+   "fase": "F4",
+   "id": "F4-05",
+   "independiente": "recomendada",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Cada cambio revisado antes de integrar (revisión adversarial con IA y lectura humana)"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 2,
+   "evidencia": "Lista de dependencias con existencia, mantenimiento y licencia comprobados",
+   "fase": "F4",
+   "id": "F4-06",
+   "peso": 3,
+   "sc": "SC-2",
+   "severidad": "bloquea",
+   "titulo": "Código generado por IA leído y entendido antes de aceptarlo; dependencias nuevas verificadas"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 6.0,
+   "evidencia": "Pruebas con entradas maliciosas y uso de librerías estándar; pruebas con entradas inválidas y con falla de red",
+   "fase": "F4",
+   "id": "F4-07",
+   "peso": 3,
+   "sc": "SC-2",
+   "severidad": "bloquea",
+   "titulo": "Validación de entradas, consultas parametrizadas y salida codificada; formularios con errores claros y sin perder lo escrito"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 7.0,
+   "evidencia": "Pruebas que intentan cada acción con roles incorrectos; casos: un usuario intenta ver o cambiar datos de otro, sesión expirada, sesión robada",
+   "fase": "F4",
+   "id": "F4-08",
+   "peso": 3,
+   "sc": "SC-3",
+   "severidad": "bloquea",
+   "si_alguna": [
+    "multiusuario",
+    "servicio_en_nube"
+   ],
+   "titulo": "Autenticación y autorización verificadas en el servidor y probadas entre roles y sesiones"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Regla escrita en PROJECT_BRIEF.md y PROJECT_STATE.md con qué datos se comparten y con qué IA aprobada; plantilla de tarea con rol, objetivo, contexto mínimo, restricciones y criterio de salida usada en las sesiones; política de flujo de datos hacia IA externas (el código y las pruebas pueden salir a un auditor externo; los datos operativos reales, listados, archivos de ajustes con claves, claves y credenciales nunca)",
+   "fase": "F4",
+   "id": "F4-11",
+   "peso": 3,
+   "sc": "SC-2",
+   "severidad": "bloquea",
+   "titulo": "Los datos compartidos con una IA o un servicio están declarados en el brief; las tareas a agentes tienen contrato"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 1,
+   "evidencia": "Repositorio privado, índice con fuente, vigencia y estado de verificación por dato, y regla escrita de que nada operativo se actualiza sin revisión humana",
+   "fase": "F4",
+   "id": "F4-15",
+   "peso": 3,
+   "sc": "SC-2",
+   "severidad": "bloquea",
+   "si": "datos_restringidos",
+   "titulo": "Documentos y datos de uso restringido: repositorio privado, solo extractos con cita de lo que tiene derechos de autor, y cada dato con fuente, vigencia y estado de verificación"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 7.5,
+   "evidencia": "Ejecución de pruebas en verde; flujo de CI en la plataforma que uses (GitHub Actions, GitLab CI u otra) o hook local; en proyectos con interfaz, pruebas que miden lo visual (geometría real en varias resoluciones y tamaños de letra, en cada tema)",
+   "fase": "F5",
+   "id": "F5-01",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Pruebas automáticas de las reglas de negocio críticas pasan, y corren solas en cada cambio (CI o hook local)"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 7.0,
+   "evidencia": "Tabla de criterios con resultado y registro de la prueba con usuarios (tiempos, errores, observaciones)",
+   "fase": "F5",
+   "id": "F5-03",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Aceptación verificada: cada criterio Must pasa y 3 a 5 usuarios reales lo probaron en su dispositivo, cronometrado y observado"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 7.5,
+   "evidencia": "Informe del escaneo de dependencias, reporte del análisis estático y checklist ASVS con cada punto cumplido, no aplica o justificado (nivel 1 en P2; nivel 2 en P3 y P4)",
+   "fase": "F5",
+   "id": "F5-04",
+   "independiente": "recomendada",
+   "peso": 3,
+   "sc": "SC-3",
+   "severidad": "bloquea",
+   "titulo": "Seguridad verificada: dependencias sin vulnerabilidades críticas, análisis estático sin hallazgos altos y checklist OWASP ASVS"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 4,
+   "evidencia": "Pruebas de validación de datos",
+   "fase": "F5",
+   "id": "F5-08",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Calidad de datos probada: integridad, duplicados y valores inválidos"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 3,
+   "evidencia": "Resultado de la prueba",
+   "fase": "F5",
+   "id": "F5-09",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Prueba de carga con el volumen esperado multiplicado por 10"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 6,
+   "evidencia": "Conjunto de casos de prueba con resultados",
+   "fase": "F5",
+   "id": "F5-10",
+   "peso": 3,
+   "sc": "SC-3",
+   "severidad": "bloquea",
+   "si": "usa_ia_en_producto",
+   "titulo": "Producto con IA: pruebas de inyección de prompts, fuga de datos y errores sobre casos reales"
+  },
+  {
+   "desde": "P4",
+   "esfuerzo_h": 12,
+   "evidencia": "Informe de validación y revisión de alguien ajeno al desarrollo",
+   "fase": "F5",
+   "id": "F5-11",
+   "independiente": "obligatoria",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Validación operacional con usuarios reales en escenarios representativos y revisión independiente"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 1,
+   "evidencia": "Escaneo del historial sin hallazgos y nota en PROJECT_STATE.md con fecha",
+   "fase": "F5",
+   "id": "F5-12",
+   "peso": 1,
+   "sc": "SC-3",
+   "severidad": "advierte",
+   "si_alguna": [
+    "usa_github",
+    "datos_restringidos"
+   ],
+   "titulo": "Antes de hacer público un repositorio o publicar un archivo se revisa el historial completo, no solo los archivos actuales"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 2,
+   "evidencia": "Suite repetida 3 veces seguidas con el mismo resultado, dependencias fijadas y declaradas en .playbook/proyecto.json (el CI no es la PC local) y lista de pruebas aisladas con fecha de revisión",
+   "fase": "F5",
+   "id": "F5-13",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Pruebas deterministas: sin red, reloj ni orden de ejecución, con versiones fijadas; una prueba inestable se corrige o se aísla con fecha"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 1,
+   "evidencia": "Etiqueta de versión y changelog; una versión ya entregada no se reutiliza (si algo cambia después, versión nueva); la entrega protegida u ofuscada pasa la misma batería de pruebas que la normal",
+   "fase": "F6",
+   "id": "F6-01",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Entrega con versión semántica y CHANGELOG"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 10.0,
+   "evidencia": "Registro de un despliegue a staging y de un rollback; registro del piloto; si usa GitHub, una liberación de prueba registrada con fecha y resultado",
+   "fase": "F6",
+   "id": "F6-03",
+   "peso": 3,
+   "sc": "SC-3",
+   "severidad": "bloquea",
+   "titulo": "Despliegue automatizado con staging, piloto gradual y reversión (rollback) probada; si usa GitHub, la ruta de liberación probada de punta a punta"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 3,
+   "evidencia": "Registro de una restauración exitosa con metas de pérdida y tiempo de recuperación",
+   "fase": "F6",
+   "id": "F6-04",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Respaldo con restauración probada (en P1 basta exportar y reimportar)"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 3,
+   "evidencia": "Checklist de configuración",
+   "fase": "F6",
+   "id": "F6-05",
+   "peso": 3,
+   "sc": "SC-3",
+   "severidad": "bloquea",
+   "titulo": "Endurecimiento: TLS, mínimo privilegio, contraseñas fuertes o MFA y sin credenciales por defecto"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 8.0,
+   "evidencia": "docs/RUNBOOK.md con la tabla paso, síntoma, plan B y fecha de la última prueba; sección de incidentes (quién decide y cómo se comunica); ejemplo de registros sin datos sensibles y una alerta de prueba",
+   "fase": "F6",
+   "id": "F6-07",
+   "peso": 3,
+   "sc": "SC-3",
+   "severidad": "bloquea",
+   "titulo": "RUNBOOK: qué hacer si falla, cómo restaurar y a quién llamar; con plan B manual probado de cada paso automático, respuesta a incidentes, bitácora y alertas"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 2,
+   "evidencia": "Change Management Record",
+   "fase": "F6",
+   "id": "F6-10",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Gestión formal de cambios para modificaciones en producción"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 3.0,
+   "evidencia": "Registro de la aceptación (quién, cuándo); sección de retro en PROJECT_STATE.md con una sola mejora; 3 lecciones aprendidas y los ADR actualizados",
+   "fase": "F7",
+   "id": "F7-01",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Cierre: demo y aceptación registrada por el aprobador, retrospectiva con una mejora concreta y lecciones y decisiones registradas"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 2.0,
+   "evidencia": "Sección de mantenimiento en el RUNBOOK; lista priorizada de deuda técnica y backlog del siguiente ciclo",
+   "fase": "F7",
+   "id": "F7-04",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Plan de mantenimiento: responsable, frecuencia, actualización de dependencias y deuda técnica priorizada"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 2.5,
+   "evidencia": "Registro de cuentas revisadas y actualizaciones aplicadas; registro de cada revisión trimestral con la fecha de la próxima",
+   "fase": "F7",
+   "id": "F7-05",
+   "peso": 3,
+   "sc": "SC-4",
+   "severidad": "bloquea",
+   "titulo": "Revisión de accesos y parches a los 30 días, y revisión trimestral de seguridad (dependencias, accesos, respaldos restaurados)"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 2,
+   "evidencia": "Post-Implementation Review",
+   "fase": "F7",
+   "id": "F7-08",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Revisión posterior a la implementación: resultados frente a las métricas de éxito"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 2,
+   "evidencia": "ADR de proveedor (local, nube o híbrido) con los criterios del Playbook, fecha de verificación de precios y condiciones, y plan de salida; hoja de costos con los tres escenarios y el costo por unidad (por usuario o por mil solicitudes)",
+   "fase": "F2",
+   "id": "N-01",
+   "peso": 3,
+   "sc": "SC-1",
+   "severidad": "bloquea",
+   "si": "servicio_en_nube",
+   "titulo": "Decisión de proveedor y estimación de costo con tres escenarios (esperado, pico y abuso) y costo por unidad"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Captura de la configuración del presupuesto y de las alertas, etiquetas de costo (proyecto, entorno, dueño) y una alerta de prueba recibida",
+   "fase": "F4",
+   "id": "N-02",
+   "peso": 3,
+   "sc": "SC-2",
+   "severidad": "bloquea",
+   "si": "servicio_en_nube",
+   "titulo": "Techo de gasto mensual con alertas al 50, 80 y 100 %, detección de anomalías y etiquetas de costo"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 2,
+   "evidencia": "Salida del CI con la estimación de costo del cambio y el umbral configurado",
+   "fase": "F4",
+   "id": "N-03",
+   "peso": 1,
+   "severidad": "advierte",
+   "si": "servicio_en_nube",
+   "titulo": "El costo de cada cambio de infraestructura se ve en el CI y falla si supera el umbral"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 4,
+   "evidencia": "Registro de la prueba (volumen, duración, costo medido) y desviación respecto de la estimación (meta ±25 %)",
+   "fase": "F5",
+   "id": "N-04",
+   "peso": 1,
+   "severidad": "advierte",
+   "si": "servicio_en_nube",
+   "titulo": "Prueba de carga con costo medido: costo real por unidad frente a la estimación"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 3,
+   "evidencia": "Configuración de los límites y una prueba que simula abuso y confirma que el tope se aplica",
+   "fase": "F5",
+   "id": "N-05",
+   "peso": 3,
+   "sc": "SC-3",
+   "severidad": "bloquea",
+   "si": "servicio_en_nube",
+   "titulo": "Frenos contra gasto descontrolado (denial of wallet): límites de tasa y concurrencia, tamaños máximos, retención de logs y ciclo de vida del almacenamiento"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 2,
+   "evidencia": "Informe de la revisión de permisos (analizador de accesos del proveedor u otro), MFA activa y confirmación de que no hay claves de larga vida; el CI entra con identidad federada (OIDC)",
+   "fase": "F4",
+   "id": "N-06",
+   "peso": 3,
+   "sc": "SC-2",
+   "severidad": "bloquea",
+   "si": "servicio_en_nube",
+   "titulo": "Identidad en la nube: sin uso de la cuenta raíz, MFA, sin claves de larga vida y mínimo privilegio revisado"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 4,
+   "evidencia": "Código de infraestructura versionado y un registro de la prueba: se destruyó el entorno, se recreó desde cero y no quedaron recursos cobrando",
+   "fase": "F6",
+   "id": "N-07",
+   "peso": 3,
+   "severidad": "bloquea",
+   "si": "servicio_en_nube",
+   "titulo": "Infraestructura como código con prueba de destruir y recrear, y sin recursos huérfanos"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 3,
+   "evidencia": "RPO y RTO escritos en el RUNBOOK, registro de una restauración probada y el modo degradado que se usa si falla el servicio",
+   "fase": "F6",
+   "id": "N-08",
+   "peso": 3,
+   "sc": "SC-3",
+   "severidad": "bloquea",
+   "si": "servicio_en_nube",
+   "titulo": "Recuperación definida y probada: RPO y RTO, restauración y modo degradado si cae el servicio o la región"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Hoja de costos con el costo real del primer mes, la desviación y la decisión tomada (ajustar, aceptar o cambiar de proveedor)",
+   "fase": "F7",
+   "id": "N-09",
+   "peso": 1,
+   "sc": "SC-4",
+   "severidad": "advierte",
+   "si": "servicio_en_nube",
+   "titulo": "Revisión de costo a los 30 días: factura real frente a la estimada"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 1,
+   "evidencia": "docs/FUENTES.md con cada fuente (qué es, dónde, fecha de consulta) y decisiones en PROJECT_STATE con su estado y fecha",
+   "fase": "F0",
+   "id": "F0-12",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Registro de fuentes y de decisiones con estados estándar (propuesta, aprobada, rechazada, reemplazada)"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 0.5,
+   "evidencia": "Línea en PROJECT_BRIEF.md y archivo LICENSE o aviso de uso en el repo, acordes con la respuesta del intake",
+   "fase": "F0",
+   "id": "F0-13",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Propiedad intelectual y licencia o aviso declarados por proyecto"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Tabla en docs/ARQUITECTURA.md: componente, lenguaje, toolchain, versión fijada, cómo se prueba y cómo se reemplaza; ADR si se sale del estándar",
+   "fase": "F2",
+   "id": "F2-13",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Admisión de tecnología: toolchain declarada, versión fijada, pruebas y plan de salida por componente"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 2,
+   "evidencia": "docs/REGLAS.md (o reglas.yaml) con id estable, texto, arquetipo, fuente y aprobador; sin reglas implícitas en el código",
+   "fase": "F2",
+   "id": "F2-14",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Reglas de dominio definidas como entidad: enunciado, arquetipo, fuente y aprobación"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Diagrama o tabla de la ruta crítica con el punto exacto donde decide una regla determinista y la prueba que lo demuestra",
+   "fase": "F2",
+   "id": "F2-15",
+   "peso": 3,
+   "severidad": "bloquea",
+   "si": "usa_ia_en_producto",
+   "titulo": "Frontera IA/determinista: la IA propone y una regla determinista decide; la IA nunca decide en la ruta crítica"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 1,
+   "evidencia": "Plantilla de PR en el repo y, por cada cambio integrado, la revisión registrada (quién, cuándo, qué se revisó)",
+   "fase": "F4",
+   "id": "F4-16",
+   "independiente": "recomendada",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Ramas cortas y PR con plantilla y revisión registrada"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 2,
+   "evidencia": "El CI corre PU-10 y PU-11 y falla el build; inventario de dependencias y de vendor/ con su hash",
+   "fase": "F4",
+   "id": "F4-17",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Escaneo de secretos y datos reales, e inventario de dependencias y vendor con SHA-256"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Puerta PU-24 en el CI: un cambio que toca pruebas y código a la vez exige aprobación registrada; en P4, otra persona verifica",
+   "fase": "F4",
+   "id": "F4-18",
+   "independiente": "recomendada",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Pruebas intocables: quien escribe el código no modifica las pruebas que lo juzgan sin aprobación humana"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 2,
+   "evidencia": "docs/MATRIZ.md (o pb.py reglas) que enlaza cada regla con sus pruebas y falla si alguna regla no tiene prueba",
+   "fase": "F5",
+   "id": "F5-14",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Matriz regla→prueba sin reglas huérfanas ni pruebas huérfanas"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 2,
+   "evidencia": "Registro de mutaciones o fallos inyectados con la prueba que los detectó; las que no fallan se corrigen",
+   "fase": "F5",
+   "id": "F5-15",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Pruebas de las pruebas: romper a propósito y exigir que fallen"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 2,
+   "evidencia": "docs/aceptacion/vX.Y.Z.json y ACEPTACION-vX.Y.Z (pb.py aceptacion): casos con id estable, resultado, observación, evidencia, quién, fecha y entorno; firma sin pendientes. P1: avisa y alcance reducido; P3 y P4: un Negativo sin decisión bloquea (PU-25)",
+   "fase": "F5",
+   "id": "F5-16",
+   "independiente": "obligatoria",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Protocolo de aceptación funcional por versión, firmado por una persona distinta de quien construyó"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Registro del ensayo (entorno, fecha, quién, resultado) y evidencia de actualización y reversión probadas; nunca se prueba por primera vez en el destino operativo",
+   "fase": "F6",
+   "id": "F6-11",
+   "independiente": "recomendada",
+   "peso": 3,
+   "severidad": "bloquea",
+   "titulo": "Ensayo en entorno controlado antes de liberar: instalación en sombra, ruta de actualización y reversión probadas"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 1,
+   "evidencia": "Fecha del último simulacro, tiempo real de restauración frente al objetivo y la próxima fecha",
+   "fase": "F6",
+   "id": "F6-12",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Simulacro de restauración con periodicidad declarada"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 0.5,
+   "evidencia": "Línea en README o RUNBOOK con el nivel (E0 a E3) y lo que lo sostiene (versión, instalación, reversión, ensayo)",
+   "fase": "F6",
+   "id": "F6-13",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Madurez de entrega E0 a E3 declarada y acorde con el perfil"
+  },
+  {
+   "desde": "P1",
+   "esfuerzo_h": 1,
+   "evidencia": "Sección de cierre con cada lección y a dónde va (Playbook, kit, cerebro o ninguna), y las horas reales por fase",
+   "fase": "F7",
+   "id": "F7-09",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Cierre con lecciones, su destino y métricas del proyecto"
+  },
+  {
+   "desde": "P3",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Informe con los controles evaluados, la evidencia revisada y las brechas, fechado y con la versión del Playbook",
+   "fase": "F7",
+   "id": "F7-10",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Verificación de versión: informe AUDITORIA-vX.Y.Z.md contra el catálogo vigente"
+  },
+  {
+   "desde": "P2",
+   "esfuerzo_h": 1.5,
+   "evidencia": "`package.json` con el script `dev` (Vite solo para desarrollo; lo que se entrega no lo necesita), `.vscode/` con tareas y extensiones, y `etapas` y `entorno` en `.playbook/proyecto.json`; `pb.py desplegado` compara lo construido con lo publicado (sha256) en piloto y producción",
+   "fase": "F4",
+   "id": "F4-19",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Entorno de desarrollo con vista previa en vivo y etapas declaradas hasta producción; el repositorio abre listo en el editor"
+  }
+ ],
+ "esquema": 1,
+ "generado_con": {
+  "cerebro": "0.3.0",
+  "playbook": "4.0.0"
+ },
+ "huella": "f4da32016598ef6189beb5bcf8196ff38f737cdef108d71fd89e20980cd4238a",
+ "intake": [
+  {
+   "bloque": "A",
+   "id": "nombre",
+   "minimo": true,
+   "n": 1,
+   "pregunta": "¿Cómo se llama el proyecto?",
+   "tipo": "texto"
+  },
+  {
+   "bloque": "A",
+   "id": "objetivo",
+   "minimo": true,
+   "n": 2,
+   "pregunta": "¿Qué quieres lograr y para quién?",
+   "tipo": "texto"
+  },
+  {
+   "bloque": "A",
+   "id": "funciones_previstas",
+   "minimo": true,
+   "n": 3,
+   "pregunta": "Describe brevemente las funciones previstas (una línea por función). El cerebro las cuenta y propone el tamaño",
+   "tipo": "lista_texto"
+  },
+  {
+   "bloque": "A",
+   "id": "situacion",
+   "minimo": true,
+   "n": 4,
+   "opciones": [
+    "nuevo",
+    "existente"
+   ],
+   "pregunta": "¿Es un proyecto nuevo o ya existe?",
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "A",
+   "id": "estado_existente",
+   "n": 4,
+   "opciones": [
+    "prototipo",
+    "en_uso"
+   ],
+   "pregunta": "Si ya existe, ¿es un prototipo o está en uso?",
+   "si": {
+    "situacion": [
+     "existente"
+    ]
+   },
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "A",
+   "id": "contexto",
+   "n": 5,
+   "opciones": [
+    "personal",
+    "comercial",
+    "institucional"
+   ],
+   "pregunta": "¿El contexto es personal, comercial o institucional?",
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "A",
+   "id": "dominio",
+   "n": 6,
+   "opciones": [
+    "ninguno"
+   ],
+   "opciones_desde": "dominios",
+   "pregunta": "¿El proyecto pertenece a un dominio con paquete disponible? (el paquete agrega niveles, preguntas y pruebas propias del dominio)",
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "A",
+   "id": "nivel_dominio",
+   "n": 6,
+   "opciones_desde": "niveles_del_dominio",
+   "pregunta": "Nivel de criticidad que define el paquete de dominio (fija un piso de perfil)",
+   "si": {
+    "contexto": [
+     "institucional"
+    ]
+   },
+   "si_dominio": true,
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "A",
+   "id": "tipo",
+   "n": 7,
+   "opciones": [
+    "herramienta_estudio",
+    "consola_operativa",
+    "repositorio_datos",
+    "servicio_multiusuario",
+    "herramienta_desarrollo",
+    "analitica_pipeline",
+    "simulador",
+    "aprendizaje",
+    "otro"
+   ],
+   "pregunta": "Tipo de proyecto",
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "B",
+   "id": "usuarios",
+   "minimo": true,
+   "n": 8,
+   "opciones": [
+    "solo_yo",
+    "de_2_a_10",
+    "mas_de_10"
+   ],
+   "pregunta": "¿Cuántas personas lo usarán?",
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "B",
+   "id": "roles",
+   "n": 9,
+   "opciones": [
+    "uno",
+    "de_2_a_3",
+    "mas_de_3"
+   ],
+   "pregunta": "¿Cuántos tipos distintos de usuario (roles) habrá?",
+   "si": {
+    "usuarios": [
+     "de_2_a_10",
+     "mas_de_10"
+    ]
+   },
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "B",
+   "id": "datos",
+   "minimo": true,
+   "n": 10,
+   "opciones": [
+    "ninguno_o_publicos",
+    "internos",
+    "personales_o_sensibles",
+    "criticos",
+    "restringidos"
+   ],
+   "pregunta": "¿Qué datos maneja?",
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "B",
+   "id": "decide_operacion",
+   "n": 11,
+   "pregunta": "¿Alguien toma una decisión operativa con lo que el sistema muestra?",
+   "si_alguna": [
+    {
+     "usuarios": [
+      "de_2_a_10",
+      "mas_de_10"
+     ]
+    },
+    {
+     "contexto": [
+      "institucional"
+     ]
+    }
+   ],
+   "tipo": "si_no"
+  },
+  {
+   "bloque": "B",
+   "id": "impacto",
+   "minimo": true,
+   "n": 12,
+   "opciones": [
+    "nada",
+    "molestia",
+    "perdida_o_retraso",
+    "afecta_decisiones",
+    "afecta_seguridad_u_operacion"
+   ],
+   "pregunta": "Si falla o da un resultado equivocado, ¿qué pasa?",
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "B",
+   "id": "alternativa_manual",
+   "n": 13,
+   "pregunta": "¿Hay una alternativa manual si falla? ¿Cuál?",
+   "si_alguna": [
+    {
+     "usuarios": [
+      "de_2_a_10",
+      "mas_de_10"
+     ]
+    },
+    {
+     "contexto": [
+      "institucional"
+     ]
+    }
+   ],
+   "tipo": "texto"
+  },
+  {
+   "bloque": "B",
+   "id": "normas",
+   "n": 14,
+   "pregunta": "¿Qué norma, contrato o política la rige? (la que aplique, o ninguna)",
+   "si_alguna": [
+    {
+     "contexto": [
+      "institucional"
+     ]
+    },
+    {
+     "tipo": [
+      "consola_operativa",
+      "simulador",
+      "repositorio_datos"
+     ]
+    }
+   ],
+   "tipo": "texto"
+  },
+  {
+   "bloque": "B",
+   "id": "reemplaza_procedimiento",
+   "n": 15,
+   "opciones": [
+    false,
+    "complementa",
+    "reemplaza"
+   ],
+   "pregunta": "¿Reemplaza o complementa un procedimiento oficial?",
+   "si_alguna": [
+    {
+     "contexto": [
+      "institucional"
+     ]
+    },
+    {
+     "tipo": [
+      "consola_operativa",
+      "simulador"
+     ]
+    }
+   ],
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "C",
+   "id": "donde_corre",
+   "minimo": true,
+   "n": 16,
+   "opciones": [
+    "navegador_local",
+    "servidor_interno",
+    "nube",
+    "aun_no_se"
+   ],
+   "pregunta": "¿Dónde correrá?",
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "C",
+   "id": "plataforma",
+   "n": 17,
+   "opciones": [
+    "consola_windows",
+    "web",
+    "movil",
+    "otra"
+   ],
+   "pregunta": "Plataforma de destino",
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "C",
+   "id": "sin_conexion",
+   "n": 18,
+   "pregunta": "¿Debe funcionar sin conexión?",
+   "tipo": "si_no"
+  },
+  {
+   "bloque": "C",
+   "id": "integraciones",
+   "minimo": true,
+   "n": 19,
+   "pregunta": "¿Se conecta con otros sistemas, APIs o servicios de terceros?",
+   "tipo": "si_no"
+  },
+  {
+   "bloque": "C",
+   "id": "usa_ia",
+   "minimo": true,
+   "n": 20,
+   "pregunta": "¿El producto usará IA o modelos de lenguaje para funcionar?",
+   "tipo": "si_no"
+  },
+  {
+   "bloque": "C",
+   "id": "datos_acumulados",
+   "minimo": true,
+   "n": 21,
+   "pregunta": "¿Procesará o analizará datos acumulados (pipelines, analítica)?",
+   "tipo": "si_no"
+  },
+  {
+   "bloque": "C",
+   "id": "lenguajes",
+   "n": 22,
+   "pregunta": "Lenguajes previstos o ya existentes",
+   "tipo": "texto"
+  },
+  {
+   "bloque": "C",
+   "id": "usa_github",
+   "n": 23,
+   "opcional": true,
+   "pregunta": "¿Usarás GitHub para este proyecto? (opcional; sin respuesta es no)",
+   "tipo": "si_no"
+  },
+  {
+   "bloque": "D",
+   "id": "tiene_pantalla",
+   "minimo": true,
+   "n": 24,
+   "pregunta": "¿Tiene pantalla?",
+   "tipo": "si_no"
+  },
+  {
+   "bloque": "D",
+   "id": "tipo_interfaz",
+   "n": 25,
+   "opciones": [
+    "consola_densa_monitoreo",
+    "estudio_aprendizaje",
+    "formulario_registro",
+    "panel_tablero",
+    "otra"
+   ],
+   "pregunta": "Tipo de interfaz",
+   "si": {
+    "tiene_pantalla": [
+     true
+    ]
+   },
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "D",
+   "id": "entorno_uso",
+   "n": 26,
+   "opciones": [
+    "luz_baja",
+    "oficina",
+    "movil",
+    "mixto"
+   ],
+   "opciones_extra_desde": "entornos_extra",
+   "pregunta": "Entorno de uso",
+   "si": {
+    "tiene_pantalla": [
+     true
+    ]
+   },
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "D",
+   "id": "temas",
+   "n": 27,
+   "opciones": [
+    "oscuro",
+    "claro",
+    "ambos"
+   ],
+   "pregunta": "Temas",
+   "si": {
+    "tiene_pantalla": [
+     true
+    ]
+   },
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "D",
+   "id": "direccion_visual",
+   "n": 28,
+   "opciones": [
+    "aceptar_recomendacion",
+    "otro_de_biblioteca",
+    "nuevo",
+    "no_se"
+   ],
+   "pregunta": "Dirección visual (el cerebro recomienda según las respuestas 24 a 27 y la biblioteca)",
+   "si": {
+    "tiene_pantalla": [
+     true
+    ]
+   },
+   "tipo": "opcion"
+  },
+  {
+   "bloque": "E",
+   "id": "horizonte",
+   "n": 29,
+   "opciones": [
+    "mas_usuarios",
+    "integraciones",
+    "ia",
+    "datos_acumulados",
+    "ninguno"
+   ],
+   "pregunta": "En 12 meses, ¿podría tener más usuarios, integraciones, IA o datos acumulados?",
+   "tipo": "multi"
+  },
+  {
+   "bloque": "E",
+   "id": "horizonte_texto",
+   "n": 29,
+   "opcional": true,
+   "pregunta": "Descríbelo brevemente",
+   "si_alguna": [
+    {
+     "horizonte": [
+      "mas_usuarios",
+      "integraciones",
+      "ia",
+      "datos_acumulados"
+     ]
+    }
+   ],
+   "tipo": "texto"
+  },
+  {
+   "bloque": "E",
+   "id": "propiedad_intelectual",
+   "n": 30,
+   "pregunta": "Política de propiedad intelectual del proyecto",
+   "si_alguna": [
+    {
+     "contexto": [
+      "comercial",
+      "institucional"
+     ]
+    }
+   ],
+   "tipo": "texto"
+  },
+  {
+   "bloque": "E",
+   "id": "mantenedor",
+   "n": 31,
+   "pregunta": "¿Quién lo mantendrá si tú no puedes?",
+   "si_alguna": [
+    {
+     "usuarios": [
+      "de_2_a_10",
+      "mas_de_10"
+     ]
+    }
+   ],
+   "tipo": "texto"
+  },
+  {
+   "bloque": "F",
+   "id": "horas_semana",
+   "minimo": true,
+   "n": 32,
+   "pregunta": "¿Cuántas horas por semana puedes dedicarle?",
+   "tipo": "numero"
+  },
+  {
+   "bloque": "F",
+   "id": "fecha_limite",
+   "n": 33,
+   "opcional": true,
+   "pregunta": "¿Hay una fecha límite? (opcional)",
+   "tipo": "fecha"
+  },
+  {
+   "bloque": "F",
+   "id": "investigacion_mercado",
+   "n": 34,
+   "opcional": true,
+   "pregunta": "¿Quieres incluir una investigación de mercado? (opcional)",
+   "tipo": "si_no"
+  },
+  {
+   "bloque": "F",
+   "id": "turnos",
+   "n": 35,
+   "opcional": true,
+   "pregunta": "Disponibilidad semanal: patrón y días libres, por ejemplo si trabajas por turnos (opcional)",
+   "tipo": "texto"
+  }
+ ],
+ "puertas": [
+  {
+   "comando": "pb.py ci",
+   "desde": "P1",
+   "estado_real": "existe",
+   "id": "PU-01",
+   "nombre": "Build y pruebas en verde",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "pb.py ci",
+   "desde": "P1",
+   "estado_real": "existe",
+   "id": "PU-02",
+   "nombre": "Dependencias declaradas",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "pb.py ci",
+   "desde": "P1",
+   "estado_real": "parcial",
+   "id": "PU-03",
+   "nombre": "Version coherente entre archivos",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "pb.py docs",
+   "desde": "P2",
+   "estado_real": "existe",
+   "id": "PU-04",
+   "nombre": "Documentacion generada (bloques pb:inicio)",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "pb.py salud",
+   "desde": "P2",
+   "estado_real": "existe",
+   "id": "PU-05",
+   "nombre": "Salud del repositorio (indicador)",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "workflow Release",
+   "desde": "P2",
+   "estado_real": "existe",
+   "id": "PU-06",
+   "nombre": "Release por version con entrada en CAMBIOS",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "base-ui validar_tokens",
+   "desde": "P1",
+   "estado_real": "existe",
+   "id": "PU-07",
+   "nombre": "Tokens de diseno y contraste WCAG",
+   "severidad": "bloquea",
+   "si": [
+    "tiene_ui"
+   ]
+  },
+  {
+   "comando": "base-ui prueba_ui",
+   "desde": "P1",
+   "estado_real": "existe",
+   "id": "PU-08",
+   "nombre": "UI con teclado y tres tamanos",
+   "severidad": "bloquea",
+   "si": [
+    "tiene_ui"
+   ]
+  },
+  {
+   "comando": "pb.py salud",
+   "desde": "P1",
+   "estado_real": "parcial",
+   "id": "PU-09",
+   "nombre": "Escaner de secretos (indicador de salud)",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "pbc.py puerta PU-10 RUTA",
+   "desde": "P1",
+   "estado_real": "parcial",
+   "id": "PU-10",
+   "nombre": "Escaneo de secretos bloqueante y de datos reales",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "pbc.py puerta PU-11 RUTA",
+   "desde": "P2",
+   "estado_real": "parcial",
+   "id": "PU-11",
+   "nombre": "Inventario y vulnerabilidades de dependencias (incluye vendor)",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P3",
+   "estado_real": "falta",
+   "id": "PU-12",
+   "nombre": "Build reproducible",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P3",
+   "estado_real": "falta",
+   "id": "PU-13",
+   "nombre": "Artefacto probado igual al entregado",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P1",
+   "estado_real": "falta",
+   "id": "PU-14",
+   "nombre": "Funciona sin conexion",
+   "severidad": "bloquea",
+   "si": [
+    "persistencia_navegador"
+   ]
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P1",
+   "estado_real": "parcial",
+   "id": "PU-15",
+   "nombre": "Cero errores de consola",
+   "severidad": "bloquea",
+   "si": [
+    "tiene_ui"
+   ]
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P1",
+   "estado_real": "parcial",
+   "id": "PU-16",
+   "nombre": "Entrada en CHANGELOG igual a la version",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "pb.py auditar",
+   "desde": "P2",
+   "estado_real": "existe",
+   "id": "PU-17",
+   "nombre": "Detector de pruebas intermitentes",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P3",
+   "estado_real": "falta",
+   "id": "PU-18",
+   "nombre": "Pruebas de las pruebas",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "pb.py auditar-md",
+   "desde": "P2",
+   "estado_real": "existe",
+   "id": "PU-19",
+   "nombre": "Auditoria de Markdown",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P3",
+   "estado_real": "falta",
+   "id": "PU-20",
+   "nombre": "Plantilla de PR y registro de revision",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P3",
+   "estado_real": "falta",
+   "id": "PU-21",
+   "nombre": "Rollback y simulacro de restauracion con periodicidad",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P1",
+   "estado_real": "falta",
+   "id": "PU-22",
+   "nombre": "Detector de lenguajes sin toolchain declarada",
+   "severidad": "advierte"
+  },
+  {
+   "comando": "pb.py ensayo puerta VERSION",
+   "desde": "P3",
+   "estado_real": "existe",
+   "id": "PU-23",
+   "nombre": "Ensayo en entorno controlado registrado antes de liberar (humana)",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "pendiente",
+   "desde": "P3",
+   "estado_real": "falta",
+   "id": "PU-24",
+   "nombre": "Pruebas intocables (maker/checker) con aprobacion humana",
+   "severidad": "bloquea"
+  },
+  {
+   "comando": "pb.py aceptacion estado; pb.py release",
+   "desde": "P3",
+   "estado_real": "existe",
+   "id": "PU-25",
+   "nombre": "Protocolo de aceptacion funcional firmado antes de liberar",
+   "severidad": "bloquea"
+  }
+ ],
+ "regla_de_confianza": "Un modelo entrevista, redacta y propone; el motor decide. Lo que produce un modelo sin ejecutar el motor es propuesta hasta que el motor lo valide (PR-1, C28).",
+ "stack": {
+  "lenguajes": [
+   {
+    "alias": [
+     "javascript",
+     "js",
+     "typescript",
+     "ts",
+     "node",
+     "nodejs",
+     "react",
+     "vue",
+     "svelte",
+     "html",
+     "css"
+    ],
+    "bajo_nivel": false,
+    "id": "javascript",
+    "navegador": true,
+    "nombre": "JavaScript o TypeScript"
+   },
+   {
+    "alias": [
+     "python",
+     "py"
+    ],
+    "bajo_nivel": false,
+    "id": "python",
+    "navegador": false,
+    "nombre": "Python"
+   },
+   {
+    "alias": [
+     "shell",
+     "bash",
+     "sh",
+     "zsh"
+    ],
+    "bajo_nivel": false,
+    "id": "shell",
+    "navegador": false,
+    "nombre": "Shell"
+   },
+   {
+    "alias": [
+     "go",
+     "golang"
+    ],
+    "bajo_nivel": true,
+    "id": "go",
+    "navegador": false,
+    "nombre": "Go"
+   },
+   {
+    "alias": [
+     "rust"
+    ],
+    "bajo_nivel": true,
+    "id": "rust",
+    "navegador": false,
+    "nombre": "Rust"
+   },
+   {
+    "alias": [
+     "c",
+     "cpp",
+     "c++"
+    ],
+    "bajo_nivel": true,
+    "id": "c",
+    "navegador": false,
+    "nombre": "C o C++"
+   },
+   {
+    "alias": [
+     "java",
+     "kotlin"
+    ],
+    "bajo_nivel": false,
+    "id": "java",
+    "navegador": false,
+    "nombre": "Java o Kotlin"
+   },
+   {
+    "alias": [
+     "csharp",
+     "c#",
+     "dotnet"
+    ],
+    "bajo_nivel": false,
+    "id": "csharp",
+    "navegador": false,
+    "nombre": "C#"
+   },
+   {
+    "alias": [
+     "sql",
+     "postgres",
+     "postgresql",
+     "sqlite",
+     "mysql"
+    ],
+    "apoyo": true,
+    "bajo_nivel": false,
+    "id": "sql",
+    "navegador": false,
+    "nombre": "SQL"
+   }
+  ],
+  "max_lenguajes_sin_adr": 2
+ }
+}
