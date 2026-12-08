@@ -1,7 +1,7 @@
 // Service worker del cerebro: la app se instala en el teléfono y abre sin conexión.
 // Estrategia: red primero y, si no hay red, la copia guardada. Así una versión nueva se ve en cuanto hay conexión, y sin ella sigue funcionando.
 // El nombre de la caché lleva la versión de la app (se sustituye al construir): al subir de versión se descarta la anterior.
-const CACHE = 'cerebro-app-0.5.1'
+const CACHE = 'cerebro-app-0.5.2'
 const BASICOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png']
 
 self.addEventListener('install', (e) => {
