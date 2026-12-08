@@ -794,6 +794,14 @@
     "tipo": "funciones"
    },
    {
+    "estado": "validado",
+    "id": "DOC-04",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Estándar de manuales: A4, márgenes 17/20 mm, capítulo en página nueva, índice con páginas, mapas, colorimetría generada, medidor sin salida",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
     "estado": "candidato",
     "id": "MOD-01",
     "justificacion": null,
@@ -1058,6 +1066,14 @@
     "tipo": "documentos"
    },
    {
+    "estado": "candidato",
+    "id": "DOC-04",
+    "justificacion": null,
+    "nombre": "Estándar de manuales (A4, márgenes 17/20 mm, capítulo en página nueva, índice con páginas, mapas, colorimetría, medidor)",
+    "proyectos": 1,
+    "tipo": "documentos"
+   },
+   {
     "estado": "validado",
     "id": "AUT-01",
     "justificacion": "dos_proyectos",
@@ -1117,9 +1133,9 @@
   "piezas_por_tipo": {
    "automatizaciones": 7,
    "decisiones": 8,
-   "documentos": 3,
+   "documentos": 4,
    "fixtures": 3,
-   "funciones": 61,
+   "funciones": 62,
    "lecciones": 12,
    "maquetas": 3,
    "modulos": 4,
@@ -2570,6 +2586,16 @@
    "titulo": "Madurez de entrega E0 a E3 declarada y acorde con el perfil"
   },
   {
+   "desde": "P2",
+   "esfuerzo_h": 1.5,
+   "evidencia": "Manual en Markdown y PDF generado con `manual.py construir`; `manual.py medir` sin hallazgos",
+   "fase": "F6",
+   "id": "F6-14",
+   "peso": 1,
+   "severidad": "advierte",
+   "titulo": "Manual de usuario con el estándar M1–M10, medido con tools/manual.py"
+  },
+  {
    "desde": "P1",
    "esfuerzo_h": 1,
    "evidencia": "Sección de cierre con cada lección y a dónde va (Playbook, kit, cerebro o ninguna), y las horas reales por fase",
@@ -2605,7 +2631,7 @@
   "cerebro": "0.3.0",
   "playbook": "4.0.0"
  },
- "huella": "6038552dddbda0b31e0fdb1d71da284a8a4fa977ca901136a9216d31eba4df3d",
+ "huella": "2fd4ef78e9bb370ff6649a8e7760c70d2cf4469615564f4a1b5d65c935090a3c",
  "intake": [
   {
    "bloque": "A",
