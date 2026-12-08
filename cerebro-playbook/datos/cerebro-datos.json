@@ -818,6 +818,14 @@
     "tipo": "modulos"
    },
    {
+    "estado": "candidato",
+    "id": "MOD-04",
+    "justificacion": null,
+    "nombre": "Inicio de sesión de cortesía sin servidor (cuentas con PBKDF2, bloqueo por intentos, sesión con vencimiento, reloj inyectado)",
+    "proyectos": 0,
+    "tipo": "modulos"
+   },
+   {
     "estado": "borrador",
     "id": "MAQ-01",
     "justificacion": null,
@@ -830,6 +838,14 @@
     "id": "MAQ-02",
     "justificacion": "aprobada_por_franco",
     "nombre": "Catálogo visual de la base de interfaz (tokens, cinco temas, estados)",
+    "proyectos": 0,
+    "tipo": "maquetas"
+   },
+   {
+    "estado": "borrador",
+    "id": "MAQ-03",
+    "justificacion": null,
+    "nombre": "Menú de inicio de sesión con varios accesos (consola y administrador), móvil y teclado",
     "proyectos": 0,
     "tipo": "maquetas"
    },
@@ -1105,8 +1121,8 @@
    "fixtures": 3,
    "funciones": 61,
    "lecciones": 12,
-   "maquetas": 2,
-   "modulos": 3,
+   "maquetas": 3,
+   "modulos": 4,
    "terminologia": 0
   }
  },
@@ -2589,7 +2605,7 @@
   "cerebro": "0.3.0",
   "playbook": "4.0.0"
  },
- "huella": "f4da32016598ef6189beb5bcf8196ff38f737cdef108d71fd89e20980cd4238a",
+ "huella": "6038552dddbda0b31e0fdb1d71da284a8a4fa977ca901136a9216d31eba4df3d",
  "intake": [
   {
    "bloque": "A",
@@ -3094,6 +3110,300 @@
    "tipo": "texto"
   }
  ],
+ "mapa": [
+  {
+   "correr": [
+    {
+     "cmd": "pbc.py preguntas",
+     "para": "mostrar las preguntas"
+    },
+    {
+     "cmd": "pbc.py intake4 --archivo respuestas.json",
+     "para": "clasificar, estimar y proponer el plan"
+    },
+    {
+     "cmd": "pbc.py contexto --rol clasificar",
+     "para": "paquete mínimo para que ChatGPT, Gemini u otro modelo te entreviste y devuelva respuestas.json"
+    }
+   ],
+   "cuando": "Franco dice «proyecto nuevo» o pide el perfil, el tamaño y la estimación.",
+   "id": "clasificar",
+   "leer": [
+    {
+     "para": "las 35 preguntas del intake y qué decide cada una",
+     "ruta": "cerebro-playbook/INTAKE-4-0.md"
+    },
+    {
+     "para": "perfiles, tamaños, etiquetas y controles (fuente única del catálogo)",
+     "ruta": "controles.yaml"
+    }
+   ],
+   "no_leer": "PLAYBOOK_4_0.md completo (solo si hay que citar un control)",
+   "nombre": "Clasificar un proyecto nuevo"
+  },
+  {
+   "correr": [
+    {
+     "cmd": "pb.py ci --local",
+     "para": "construir, probar y correr PU-10 y PU-11 antes de cambiar nada"
+    },
+    {
+     "cmd": "pb.py salud",
+     "para": "ver la salud y qué falta"
+    },
+    {
+     "cmd": "pb.py horas registrar --fase F4 --horas 2",
+     "para": "registrar las horas de la sesión (M1); pb.py horas resumen muestra el total"
+    },
+    {
+     "cmd": "pb.py aceptacion generar --version X.Y.Z",
+     "para": "crear o actualizar el protocolo de aceptación de la versión (C43G); luego registrar, decidir, firmar y estado"
+    },
+    {
+     "cmd": "pbc.py detectar RUTA",
+     "para": "proponer etiquetas y lenguajes de un repo existente"
+    },
+    {
+     "cmd": "pbc.py migrar --archivo proyecto.json",
+     "para": "migrar el registro de un proyecto al 4.0 sin perder datos (con --escribir lo guarda)"
+    },
+    {
+     "cmd": "pbc.py reglas --tipo herramienta_desarrollo",
+     "para": "ver la matriz regla → prueba y que cada prueba citada exista"
+    },
+    {
+     "cmd": "pbc.py repo --archivo respuestas.json",
+     "para": "proponer el repo de trabajo (R2); con --crear RUTA lo materializa sin pisar nada"
+    },
+    {
+     "cmd": "pb.py clon-limpio RUTA --local",
+     "para": "probar que el repo funciona en un clon limpio (C47); sin --local usa podman o docker"
+    },
+    {
+     "cmd": "pbc.py dorados --escribir",
+     "para": "regenerar los casos dorados que verifican el gemelo JS de la app (cambia el motor o el contrato: córrelo)"
+    },
+    {
+     "cmd": "pb.py dev",
+     "para": "vista previa en vivo con Vite en localhost (C48)"
+    },
+    {
+     "cmd": "pb.py abrir dueño/repo",
+     "para": "clonar, instalar y abrir el repo en VS Code (C48)"
+    },
+    {
+     "cmd": "pb.py desplegado URL",
+     "para": "comparar por sha256 lo construido con lo publicado (C48)"
+    },
+    {
+     "cmd": "pb.py vite RUTA",
+     "para": "añadir Vite solo para desarrollo, con salida de un solo HTML (C48)"
+    }
+   ],
+   "cuando": "inicio de cualquier sesión de trabajo en un repo con el kit.",
+   "id": "construir",
+   "leer": [
+    {
+     "para": "dónde se quedó y el siguiente paso (en el repo del proyecto)",
+     "ruta": "PROJECT_STATE.md"
+    },
+    {
+     "para": "qué trae el kit y cómo se actualiza",
+     "ruta": "kit/LEEME.md"
+    }
+   ],
+   "no_leer": "CALIBRACION-4-0.md y CEREBRO.md (son del método, no del proyecto)",
+   "nombre": "Construir o retomar un proyecto"
+  },
+  {
+   "correr": [
+    {
+     "cmd": "pbc.py puertas",
+     "para": "estado real de cada puerta"
+    },
+    {
+     "cmd": "pbc.py contexto --rol verificar --perfil P3",
+     "para": "paquete mínimo con los controles que aplican, para otro modelo"
+    },
+    {
+     "cmd": "pbc.py puerta PU-10 RUTA",
+     "para": "secretos y datos reales"
+    },
+    {
+     "cmd": "pbc.py puerta PU-11 RUTA",
+     "para": "dependencias y vendor/"
+    }
+   ],
+   "cuando": "antes de dar algo por cumplido o de liberar; quien verifica no es quien construyó.",
+   "id": "verificar",
+   "leer": [
+    {
+     "para": "el control, su evidencia y si pide evidencia independiente",
+     "ruta": "controles.yaml"
+    },
+    {
+     "para": "qué puertas existen y cuáles están implementadas",
+     "ruta": "cerebro-playbook/datos/puertas.yaml"
+    }
+   ],
+   "no_leer": "el código del constructor si la verificación debe ser independiente",
+   "nombre": "Verificar y auditar"
+  },
+  {
+   "correr": [
+    {
+     "cmd": "pb.py release",
+     "para": "tag y Release (lo hace el workflow)"
+    },
+    {
+     "cmd": "pb.py publicar",
+     "para": "publicar el HTML filtrado (solo con autorización de Franco)"
+    }
+   ],
+   "cuando": "hay versión nueva o se va a publicar.",
+   "id": "entregar",
+   "leer": [
+    {
+     "para": "CI, Release y publicación",
+     "ruta": "AUTOMATIZACION.md"
+    },
+    {
+     "para": "reglas de publicación y pasos que son solo de Franco",
+     "ruta": "cerebro-playbook/PENDIENTES.md"
+    }
+   ],
+   "no_leer": "nada más; la liberación en P3 y P4 la aprueba una persona",
+   "nombre": "Entregar y publicar una versión"
+  },
+  {
+   "correr": [
+    {
+     "cmd": "pbc.py portafolio --escribir",
+     "para": "regenerar la vista"
+    },
+    {
+     "cmd": "pbc.py repos --archivo repos.json",
+     "para": "repos de la cuenta sin registrar"
+    }
+   ],
+   "cuando": "Franco pregunta qué hay abierto, qué falta o qué repos no están registrados.",
+   "id": "portafolio",
+   "leer": [
+    {
+     "para": "el registro de proyectos",
+     "ruta": "cerebro-playbook/datos/proyectos.yaml"
+    },
+    {
+     "para": "la vista generada",
+     "ruta": "docs/PORTAFOLIO.md"
+    }
+   ],
+   "no_leer": "los repos de cada proyecto (se leen en su propio chat)",
+   "nombre": "Ver todos los proyectos"
+  },
+  {
+   "correr": [
+    {
+     "cmd": "pbc.py pureza",
+     "para": "el núcleo no nombra ningún dominio concreto"
+    },
+    {
+     "cmd": "python3 herramientas/salud_playbook.py",
+     "para": "salud de playbook y cerebro"
+    }
+   ],
+   "cuando": "se propone un cambio al Playbook o al cerebro.",
+   "id": "calibrar",
+   "leer": [
+    {
+     "para": "registro maestro, decisiones y reglas de conducta",
+     "ruta": "cerebro-playbook/PENDIENTES.md"
+    },
+    {
+     "para": "el plan por fases y qué sigue",
+     "ruta": "cerebro-playbook/FASES.md"
+    },
+    {
+     "para": "cambios C01 en adelante y decisiones D4-xx",
+     "ruta": "cerebro-playbook/CALIBRACION-4-0.md"
+    }
+   ],
+   "no_leer": "CEREBRO.md entero (usar el índice y la sección que toque)",
+   "nombre": "Calibrar el método y decidir"
+  },
+  {
+   "correr": [
+    {
+     "cmd": "pbc.py biblioteca",
+     "para": "piezas y cobertura por tema"
+    },
+    {
+     "cmd": "pbc.py biblioteca --archivo respuestas.json",
+     "para": "recomendar usar, adaptar o nuevo (propone; elige Franco)"
+    }
+   ],
+   "cuando": "el proyecto tiene pantalla (preguntas 24 a 28 del intake).",
+   "id": "disenar",
+   "leer": [
+    {
+     "para": "índice de diseños, packs, plantillas y skills",
+     "ruta": "kit/biblioteca/biblioteca.yaml"
+    },
+    {
+     "para": "tokens, validador y pruebas del diseño base",
+     "ruta": "kit/base-ui/LEEME.md"
+    }
+   ],
+   "no_leer": "los CSS de cada diseño (usa el catálogo generado)",
+   "nombre": "Elegir o armar el diseño de una interfaz"
+  },
+  {
+   "correr": [
+    {
+     "cmd": "pb.py auditar-md",
+     "para": "contratos de Markdown MD-01 a MD-13"
+    },
+    {
+     "cmd": "pb.py verificar-version",
+     "para": "compara con la línea base y redacta el informe"
+    },
+    {
+     "cmd": "pb.py liberar --revisar",
+     "para": "lista de verde y rojo antes de la Release"
+    },
+    {
+     "cmd": "pb.py ensayo puerta VERSION",
+     "para": "PU-23: registro de ensayo antes de liberar (humana)"
+    },
+    {
+     "cmd": "pb.py metricas ver",
+     "para": "métricas con su fuente: medido, estimado o no disponible"
+    },
+    {
+     "cmd": "pb.py estado",
+     "para": "fases del proyecto en .playbook/estado.json"
+    },
+    {
+     "cmd": "pbc.py vigencia",
+     "para": "tokens, ciclos y decisiones con fecha"
+    },
+    {
+     "cmd": "pbc.py skills",
+     "para": "skills y agentes que corresponden a la fase"
+    }
+   ],
+   "cuando": "se cierra una versión o se revisa un proyecto existente.",
+   "id": "auditar",
+   "leer": [
+    {
+     "para": "secciones 14 (Markdown), 15 (verificar-version), 16.4 (métricas) y 16.5 (ensayo)",
+     "ruta": "cerebro-playbook/CEREBRO.md"
+    }
+   ],
+   "no_leer": "el historial git completo (usa pb.py historial solo antes de hacer público un repo)",
+   "nombre": "Auditar, medir y ensayar antes de liberar"
+  }
+ ],
  "puertas": [
   {
    "comando": "pb.py ci",
@@ -3309,6 +3619,202 @@
   }
  ],
  "regla_de_confianza": "Un modelo entrevista, redacta y propone; el motor decide. Lo que produce un modelo sin ejecutar el motor es propuesta hasta que el motor lo valide (PR-1, C28).",
+ "skills": {
+  "agentes": [
+   {
+    "cuando": "siempre",
+    "id": "constructor",
+    "limite": "Ninguno adicional",
+    "perfil_min": "P1",
+    "que_hace": "Escribe código y pruebas"
+   },
+   {
+    "cuando": "obligatorio_p3_p4",
+    "id": "verificador_independiente",
+    "limite": "Evidencia de IA cuenta como parcial hasta confirmación humana (C28)",
+    "obligatorio_desde": "P3",
+    "perfil_min": "P2",
+    "que_hace": "Prueba sin ver el código, solo con requisitos y reglas"
+   },
+   {
+    "cuando": "p3_p4",
+    "id": "revisor_diff",
+    "limite": "La firma final es humana",
+    "perfil_min": "P3",
+    "que_hace": "Revisa el diff unificado antes de fusionar"
+   },
+   {
+    "cuando": "al_cierre",
+    "id": "bibliotecario",
+    "limite": "Propone, no aplica",
+    "perfil_min": "P1",
+    "que_hace": "Mantiene los .md, registra lecciones y propone promociones"
+   },
+   {
+    "cuando": "tarea_programada",
+    "id": "vigia_portafolio",
+    "limite": "Solo lee y avisa",
+    "perfil_min": "P1",
+    "que_hace": "Corre el resumen semanal y avisa de lo vencido"
+   },
+   {
+    "cuando": "repos_grandes",
+    "id": "explorador",
+    "limite": "Devuelve un resumen, no la salida cruda",
+    "perfil_min": "P1",
+    "que_hace": "Busca y resume en repos grandes"
+   }
+  ],
+  "no_se_crean": [
+   "agentes de interfaz o de producto sin flujo repetitivo validado",
+   "un agente por fase (RC-06)"
+  ],
+  "skills": [
+   {
+    "estado": "activa",
+    "etiquetas": [],
+    "fases": [
+     "F0",
+     "F1"
+    ],
+    "id": "playbook-intake",
+    "nace_cuando": "Existe el comando intake",
+    "perfil_min": "P1",
+    "rol": "clasificar",
+    "ultima_revision": "2026-12-07",
+    "version": "v0"
+   },
+   {
+    "estado": "activa",
+    "etiquetas": [],
+    "fases": [
+     "F5",
+     "F6"
+    ],
+    "id": "playbook-auditar-version",
+    "nace_cuando": "Existe verificar-version",
+    "perfil_min": "P2",
+    "rol": "auditar",
+    "ultima_revision": "2026-12-07",
+    "version": "v2"
+   },
+   {
+    "estado": "activa",
+    "etiquetas": [],
+    "fases": [
+     "F3",
+     "F4",
+     "F5"
+    ],
+    "id": "playbook-md",
+    "nace_cuando": "Existe auditar-md",
+    "perfil_min": "P2",
+    "rol": "auditar",
+    "ultima_revision": "2026-12-07",
+    "version": "v2"
+   },
+   {
+    "estado": "activa",
+    "etiquetas": [],
+    "fases": [
+     "F5",
+     "F6",
+     "F7"
+    ],
+    "id": "playbook-cierre",
+    "nace_cuando": "Existe cierre",
+    "perfil_min": "P1",
+    "rol": "cerrar",
+    "ultima_revision": "2026-12-07",
+    "version": "v2"
+   },
+   {
+    "estado": "pendiente_disparador",
+    "etiquetas": [],
+    "fases": [
+     "meta"
+    ],
+    "id": "playbook-portafolio",
+    "nace_cuando": "Se pide actualizar o explicar el portafolio en sesión (hoy lo cubre el comando)",
+    "perfil_min": "P1",
+    "rol": "portafolio",
+    "ultima_revision": null,
+    "version": "v0"
+   },
+   {
+    "estado": "pendiente_disparador",
+    "etiquetas": [],
+    "fases": [
+     "F2"
+    ],
+    "id": "playbook-reglas",
+    "nace_cuando": "El primer proyecto nuevo pasa por el intake 4.0",
+    "perfil_min": "P2",
+    "rol": "construir",
+    "ultima_revision": null,
+    "version": "v1"
+   },
+   {
+    "estado": "pendiente_disparador",
+    "etiquetas": [],
+    "fases": [
+     "F3",
+     "F4"
+    ],
+    "id": "playbook-pruebas",
+    "nace_cuando": "Existe pb.py pruebas",
+    "perfil_min": "P2",
+    "rol": "construir",
+    "ultima_revision": null,
+    "version": "v1"
+   },
+   {
+    "estado": "pendiente_disparador",
+    "etiquetas": [
+     "datos_operativos"
+    ],
+    "fases": [
+     "F2",
+     "F4"
+    ],
+    "id": "playbook-datos-operativos",
+    "nace_cuando": "El repo de datos carga su primer dato",
+    "perfil_min": "P2",
+    "rol": "datos",
+    "ultima_revision": null,
+    "version": "v1"
+   },
+   {
+    "estado": "pendiente_disparador",
+    "etiquetas": [],
+    "fases": [
+     "F6"
+    ],
+    "id": "playbook-entrega",
+    "nace_cuando": "Un segundo proyecto P3 entrega manuales",
+    "perfil_min": "P3",
+    "rol": "entregar",
+    "ultima_revision": null,
+    "version": "por_demanda"
+   },
+   {
+    "estado": "pendiente_disparador",
+    "etiquetas": [
+     "simulador"
+    ],
+    "fases": [
+     "F3",
+     "F4"
+    ],
+    "id": "playbook-simulador",
+    "nace_cuando": "Existe un proyecto de tipo simulador",
+    "perfil_min": "P3",
+    "rol": "construir",
+    "ultima_revision": null,
+    "version": "por_demanda"
+   }
+  ]
+ },
  "stack": {
   "lenguajes": [
    {
