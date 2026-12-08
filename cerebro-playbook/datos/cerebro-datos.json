@@ -61,7 +61,7 @@
     "nombre": "Herramienta de estudio sin conexion",
     "pruebas": [
      "migracion de localStorage",
-     "repaso espaciado SM-2 determinista",
+     "repaso espaciado SM-2 con el módulo canónico MOD-01 (vectores y migración)",
      "funciona sin conexion",
      "teclado y contraste"
     ],
@@ -390,6 +390,14 @@
     "id": "EST-04",
     "justificacion": "aprobada_por_franco",
     "nombre": "Marca de última revisión manual con aviso por antigüedad",
+    "proyectos": 1,
+    "tipo": "funciones"
+   },
+   {
+    "estado": "validado",
+    "id": "EST-05",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Repaso espaciado SM-2 canónico: cola del día, cuatro botones con intervalo, respaldo y migración (MOD-01, ESTANDAR-REPASO.md)",
     "proyectos": 1,
     "tipo": "funciones"
    },
@@ -805,8 +813,8 @@
     "estado": "candidato",
     "id": "MOD-01",
     "justificacion": null,
-    "nombre": "Repetición espaciada SM-2 (actualizar, completar registros antiguos, peso y selección ponderada)",
-    "proyectos": 1,
+    "nombre": "Repetición espaciada SM-2 canónica (calificar, cola del día, migración desde mandarín, francés, alemán y aerovías, peso y ruleta con azar inyectado, respaldo)",
+    "proyectos": 3,
     "tipo": "modulos"
    },
    {
@@ -947,6 +955,14 @@
    },
    {
     "estado": "validado",
+    "id": "DEC-09",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "El repaso espaciado de todo proyecto usa el SM-2 canónico MOD-01 (cuatro botones, fechas AAAA-MM-DD, migración y respaldo antes de cambiar el formato)",
+    "proyectos": 0,
+    "tipo": "decisiones"
+   },
+   {
+    "estado": "validado",
     "id": "LEC-01",
     "justificacion": "aprobada_por_franco",
     "nombre": "Revisión visual sobre la app real, en oscuro y claro y desde el celular, antes de programar y de subir",
@@ -1042,6 +1058,14 @@
     "tipo": "lecciones"
    },
    {
+    "estado": "validado",
+    "id": "LEC-13",
+    "justificacion": "aprobada_por_franco",
+    "nombre": "Una misma función (SM-2) copiada a cuatro apps derivó en cuatro variantes (umbral de aprobado, pasos, formato de fecha y botones); se estandariza una sola con migración",
+    "proyectos": 2,
+    "tipo": "lecciones"
+   },
+   {
     "estado": "candidato",
     "id": "DOC-01",
     "justificacion": null,
@@ -1132,11 +1156,11 @@
   ],
   "piezas_por_tipo": {
    "automatizaciones": 7,
-   "decisiones": 8,
+   "decisiones": 9,
    "documentos": 4,
    "fixtures": 3,
-   "funciones": 62,
-   "lecciones": 12,
+   "funciones": 63,
+   "lecciones": 13,
    "maquetas": 3,
    "modulos": 4,
    "terminologia": 0
@@ -2631,7 +2655,7 @@
   "cerebro": "0.3.0",
   "playbook": "4.0.0"
  },
- "huella": "2fd4ef78e9bb370ff6649a8e7760c70d2cf4469615564f4a1b5d65c935090a3c",
+ "huella": "272f56b51c8c6727326c3a3c4679fc09a81322cd05d95442a09b81f860e646a6",
  "intake": [
   {
    "bloque": "A",
