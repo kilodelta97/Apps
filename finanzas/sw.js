@@ -2,7 +2,7 @@
 // Estrategia: red primero y, si no hay red, la copia guardada. Una versión nueva se ve en cuanto hay conexión.
 // El nombre de la caché lleva la versión (se sustituye al construir): al subir de versión se descarta la anterior.
 // Los datos NO pasan por aquí: viven en localStorage del dispositivo.
-const CACHE = 'finanzas-app-0.3.0'
+const CACHE = 'finanzas-app-0.4.0'
 const BASICOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icono.svg']
 
 self.addEventListener('install', (e) => {
