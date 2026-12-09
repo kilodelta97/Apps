@@ -290,6 +290,39 @@
     },
     "id": "panel",
     "nombre": "Panel"
+   },
+   {
+    "estado": "borrador",
+    "etiquetas": {
+     "accesibilidad": [
+      "contraste_aa",
+      "nunca_solo_color",
+      "teclado",
+      "objetivo_44",
+      "objetivo_56"
+     ],
+     "densidad": "baja",
+     "entorno": [
+      "oficina",
+      "mixto",
+      "movil"
+     ],
+     "plataforma": [
+      "web",
+      "movil"
+     ],
+     "sin_conexion": true,
+     "temas": [
+      "oscuro",
+      "claro",
+      "ambos"
+     ],
+     "tipo_interfaz": [
+      "estudio_aprendizaje"
+     ]
+    },
+    "id": "estudio",
+    "nombre": "Estudio"
    }
   ],
   "packs": [
@@ -842,6 +875,14 @@
     "tipo": "modulos"
    },
    {
+    "estado": "candidato",
+    "id": "MOD-05",
+    "justificacion": null,
+    "nombre": "(de dominio o de un proyecto: ver en la terminal)",
+    "proyectos": 1,
+    "tipo": "modulos"
+   },
+   {
     "estado": "borrador",
     "id": "MAQ-01",
     "justificacion": null,
@@ -1162,7 +1203,7 @@
    "funciones": 63,
    "lecciones": 13,
    "maquetas": 3,
-   "modulos": 4,
+   "modulos": 5,
    "terminologia": 0
   }
  },
@@ -2655,7 +2696,7 @@
   "cerebro": "0.3.0",
   "playbook": "4.0.0"
  },
- "huella": "272f56b51c8c6727326c3a3c4679fc09a81322cd05d95442a09b81f860e646a6",
+ "huella": "9ffca25a1e2555dd7922be530bd9a33d2f134dcb16e906e10162f5f320199c7d",
  "intake": [
   {
    "bloque": "A",
