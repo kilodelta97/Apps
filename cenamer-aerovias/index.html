@@ -1497,7 +1497,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 <button onclick="UIManager.mostrarAtajos()">⌨️ Atajos de teclado</button>
                 <div class="nota">Búsqueda, estadísticas, calor y filtros se bloquean durante el examen para no revelar respuestas.</div>
             </div>
-        <div class="nota" id="acerca" style="margin:14px 4px">CENAMER · Estudio de Aerovías · v2.0.2 (2026-11-18) · <span id="acerca-ed"></span></div>
+        <div class="nota" id="acerca" style="margin:14px 4px">CENAMER · Estudio de Aerovías · v2.1.0 (2026-12-08) · <span id="acerca-ed"></span></div>
         </section>
 
         </div>
@@ -1575,7 +1575,140 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </script>
 
     <script>
-        const APP_VERSION = '2.0.2', APP_FECHA = '2026-11-18', BUILD_PUBLICO = true;   // la versión pública no trae datos de terceros (FIR vecinas)
+        const SM2 = (() => {
+// MOD-01 · Repetición espaciada SM-2 canónica (KIT-04). Pura: sin reloj, sin azar, sin DOM ni almacenamiento.
+// Fija UNA variante a partir de las apps de mandarín, francés y alemán y de cenamer-aerovias (ver `VARIANTES` abajo).
+// Las fechas son cadenas locales 'AAAA-MM-DD' (sin zona horaria dentro del módulo); quien llama inyecta `hoy`.
+// No es un sistema certificado: ordena el estudio; la fuente vigente manda.
+
+const ESQUEMA = 1
+const CONFIG = Object.freeze({ aprobar: 3, pasos: [1, 6], efInicial: 2.5, efMin: 1.3, topeDias: null })
+
+/** Cuatro botones (baja carga cognitiva). «Otra vez» es el único fallo. */
+const BOTONES = Object.freeze([
+  { id: 'otra', texto: 'Otra vez', q: 1 }, { id: 'dificil', texto: 'Difícil', q: 3 },
+  { id: 'bien', texto: 'Bien', q: 4 }, { id: 'facil', texto: 'Fácil', q: 5 }
+])
+
+/** Lo que difería entre las apps de origen y qué se fijó. Es documentación comprobada por las pruebas de migración. */
+const VARIANTES = Object.freeze({
+  mandarin: 'aprobaba con q≥2, pasos 1→3, fecha ISO; «Difícil»=q1 fallaba',
+  francesAleman: 'aprueba con q≥3, pasos 1→6, fecha en milisegundos; en alemán «Schwer»=q2 fallaba',
+  aerovias: 'aprueba con q≥3, pasos 1→6, milisegundos, EF también bajaba al fallar, peso y ruleta',
+  canonica: 'aprueba con q≥3, pasos 1→6 (parámetro), EF solo cambia al aprobar, fechas AAAA-MM-DD, 4 botones q=1,3,4,5'
+})
+
+const RE_FECHA = /^\d{4}-\d{2}-\d{2}$/
+const esFecha = (s) => { // ida y vuelta: rechaza 2026-02-30, que JS "corrige" en silencio
+  if (typeof s !== 'string' || !RE_FECHA.test(s)) return false
+  const t = Date.parse(s + 'T00:00:00Z')
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s
+}
+const aDia = (iso) => Math.floor(Date.parse(iso + 'T00:00:00Z') / 86400000)
+function sumarDias(iso, n) { return new Date((aDia(iso) + n) * 86400000).toISOString().slice(0, 10) }
+const diasEntre = (a, b) => aDia(b) - aDia(a)
+/** Milisegundos → fecha local con desfase en minutos (Honduras = -360). Solo para migrar y para la app. */
+function fechaDeMs(ms, desfaseMin = 0) { return new Date(ms + desfaseMin * 60000).toISOString().slice(0, 10) }
+
+function nueva(hoy) {
+  if (!esFecha(hoy)) throw new Error('hoy debe ser AAAA-MM-DD')
+  return { v: ESQUEMA, ef: CONFIG.efInicial, intervalo: 0, reps: 0, proxima: hoy, ultima: null, ultimoOk: null, aciertos: 0, errores: 0 }
+}
+
+/** Intervalo que daría calificar con `q` (para mostrar «1d / 6d / 15d» en cada botón). */
+function intervaloPara(carta, q, cfg = CONFIG) {
+  if (q < cfg.aprobar) return 1
+  const reps = carta.reps + 1
+  let i = reps <= cfg.pasos.length ? cfg.pasos[reps - 1] : Math.round(Math.max(carta.intervalo, 1) * carta.ef)
+  if (cfg.topeDias) i = Math.min(i, cfg.topeDias)
+  return Math.max(1, i)
+}
+
+/** SM-2: devuelve la carta nueva (no muta). q: 0..5. */
+function calificar(carta, q, hoy, cfg = CONFIG) {
+  if (!Number.isInteger(q) || q < 0 || q > 5) throw new Error('q debe ser un entero de 0 a 5')
+  if (!esFecha(hoy)) throw new Error('hoy debe ser AAAA-MM-DD')
+  const c = { ...carta }
+  const ok = q >= cfg.aprobar
+  const intervalo = intervaloPara(carta, q, cfg)
+  if (ok) {
+    c.ef = Math.max(cfg.efMin, +(carta.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))).toFixed(4))
+    c.reps = carta.reps + 1; c.aciertos = (carta.aciertos || 0) + 1
+  } else { c.reps = 0; c.errores = (carta.errores || 0) + 1 }
+  c.intervalo = intervalo; c.proxima = sumarDias(hoy, intervalo); c.ultima = hoy; c.ultimoOk = ok
+  return c
+}
+
+const vence = (carta, hoy) => !carta || carta.proxima <= hoy
+/** Madurez para estadísticas: nueva · aprendiendo (<7 d) · joven (<21 d) · madura. */
+function madurez(carta) {
+  if (!carta || !carta.ultima) return 'nueva'
+  return carta.intervalo < 7 ? 'aprendiendo' : carta.intervalo < 21 ? 'joven' : 'madura'
+}
+
+/** Cola del día: vencidas (la más atrasada primero) + hasta `nuevas` sin ver; `limite` recorta el total. Estable y sin azar. */
+function cola(ids, cartas, hoy, { nuevas = 10, limite = 50 } = {}) {
+  const vistas = [], sinVer = []
+  for (const id of ids) { const c = cartas[id]; if (!c || !c.ultima) sinVer.push(id); else if (vence(c, hoy)) vistas.push(id) }
+  vistas.sort((a, b) => (cartas[a].proxima < cartas[b].proxima ? -1 : cartas[a].proxima > cartas[b].proxima ? 1 : a < b ? -1 : 1))
+  return [...vistas, ...sinVer.slice(0, nuevas)].slice(0, limite)
+}
+
+/** Peso de aparición para práctica libre (de aerovías): nueva 2 · vencida más cuanto más atraso/fallo · al día poco, no cero. */
+function peso(carta, hoy) {
+  if (!carta || !carta.ultima) return 2
+  const tot = (carta.aciertos || 0) + (carta.errores || 0)
+  const pf = tot ? (carta.errores || 0) / tot : 0
+  let p = carta.proxima <= hoy ? 1.5 + Math.min(6, diasEntre(carta.proxima, hoy) * 0.5) + pf * 3 : 0.15 + pf * 0.8
+  if (carta.ultimoOk === false) p += 3
+  return p
+}
+/** Ruleta ponderada; `azar()` se inyecta (devuelve [0,1)). Evita los `recientes` si hay alternativas. */
+function elegir(ids, cartas, hoy, azar, recientes = []) {
+  if (!ids.length) return null
+  let cand = ids.filter((id) => !recientes.includes(id)); if (!cand.length) cand = ids
+  const w = cand.map((id) => peso(cartas[id], hoy))
+  let r = azar() * w.reduce((a, b) => a + b, 0)
+  for (let i = 0; i < cand.length; i++) { r -= w[i]; if (r < 0) return cand[i] }
+  return cand[cand.length - 1]
+}
+
+/** Lleva cualquier registro de las apps de origen (o uno ya canónico) al formato canónico. Idempotente; nunca pierde intervalo, EF ni repeticiones. */
+function migrar(r, { hoy, desfaseMin = 0 } = {}) {
+  if (!r || typeof r !== 'object') return null
+  if (r.v === ESQUEMA && esFecha(r.proxima)) return { ...r }
+  const f = (x) => (esFecha(x) ? x : typeof x === 'number' && x > 86400000 ? fechaDeMs(x, desfaseMin) : null)
+  const ef = Number.isFinite(r.ef) && r.ef >= 1.3 ? r.ef : null
+  const intervalo = Number.isFinite(r.intervalo) ? r.intervalo : Number.isFinite(r.interval) ? r.interval : null
+  const ultima = f(r.ultima) || f(r.lastRev) || null
+  const base = ultima || hoy
+  if (!esFecha(base)) throw new Error('migrar necesita `hoy` para registros sin fecha')
+  const aciertos = r.aciertos || 0, errores = r.errores || 0
+  if (ef === null) { // registro antiguo de aerovías: solo aciertos/errores/porcentaje
+    const tot = aciertos + errores, buen = tot >= 3 && (r.porcentaje || 0) >= 80
+    return { v: ESQUEMA, ef: CONFIG.efInicial, intervalo: buen ? 6 : 1, reps: buen ? 2 : 0, proxima: sumarDias(base, buen ? 6 : 1), ultima, ultimoOk: r.ultimoOk ?? (tot ? (r.porcentaje || 0) >= 50 : null), aciertos, errores }
+  }
+  const iv = intervalo ?? 0
+  const proxima = f(r.proxima) || f(r.nextDue) || sumarDias(base, Math.max(iv, 0))
+  return { v: ESQUEMA, ef, intervalo: iv, reps: Number.isInteger(r.reps) ? r.reps : 0, proxima, ultima, ultimoOk: typeof r.ultimoOk === 'boolean' ? r.ultimoOk : null, aciertos, errores }
+}
+function migrarTodo(mapa, opts) {
+  const salida = {}
+  for (const [k, v] of Object.entries(mapa || {})) { const m = migrar(v, opts); if (m) salida[k] = m }
+  return salida
+}
+
+/** Respaldo exportable (siempre antes de migrar, regla de compatibilidad) y su lectura validada. */
+const empaquetar = (cartas, extra = {}) => JSON.stringify({ esquema: ESQUEMA, tipo: 'sm2', ...extra, cartas }, null, 1)
+function desempaquetar(texto, opts) {
+  let o; try { o = JSON.parse(texto) } catch { throw new Error('El respaldo no es JSON válido') }
+  if (!o || o.tipo !== 'sm2' || typeof o.cartas !== 'object') throw new Error('No es un respaldo de repaso')
+  return { ...o, cartas: migrarTodo(o.cartas, opts) }
+}
+
+        return { ESQUEMA, CONFIG, BOTONES, VARIANTES, esFecha, sumarDias, diasEntre, fechaDeMs, nueva, intervaloPara, calificar, vence, madurez, cola, peso, elegir, migrar, migrarTodo, empaquetar, desempaquetar };
+        })();
+        const APP_VERSION = '2.1.0', APP_FECHA = '2026-12-08', BUILD_PUBLICO = true;   // la versión pública no trae datos de terceros (FIR vecinas)
         let map;
         let labelDivs = [];
         let activePolyline;
@@ -2247,14 +2380,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 if (r.ultimoOk === undefined && tot) r.ultimoOk = r.porcentaje >= 50;
                 return r;
             },
-            /** SM-2 clásico. q: 0-5 (<3 = fallo). Intervalos: 1 → 6 → intervalo×EF días */
+            /** SM-2 canónico (MOD-01 del Playbook, vendor/sm2). q: 0-5 (<3 = fallo). Pasos 1 → 6 → round(intervalo×EF); el EF solo cambia al aprobar.
+                El formato guardado NO cambia (ef, reps, intervalo, proxima en milisegundos): los respaldos y datos anteriores siguen valiendo. */
             actualizar(r, q, ahora) {
-                if (q < 3) { r.reps = 0; r.intervalo = 1; }
-                else {
-                    r.reps++;
-                    r.intervalo = r.reps === 1 ? 1 : r.reps === 2 ? 6 : Math.max(1, Math.round(r.intervalo * r.ef));
-                }
-                r.ef = Math.max(1.3, +(r.ef + 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)).toFixed(3));
+                const hoy = SM2.fechaDeMs(ahora, -new Date(ahora).getTimezoneOffset());
+                const c = SM2.calificar(Object.assign(SM2.nueva(hoy), { ef: r.ef, reps: r.reps, intervalo: r.intervalo }), q, hoy);
+                r.ef = c.ef; r.reps = c.reps; r.intervalo = c.intervalo;
                 r.proxima = ahora + r.intervalo * this.DIA;
             },
             vencido(key, ahora) {
