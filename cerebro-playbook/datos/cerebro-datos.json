@@ -323,9 +323,135 @@
     },
     "id": "estudio",
     "nombre": "Estudio"
+   },
+   {
+    "estado": "borrador",
+    "etiquetas": {
+     "accesibilidad": [
+      "contraste_aa",
+      "nunca_solo_color",
+      "teclado",
+      "objetivo_44"
+     ],
+     "densidad": "media",
+     "entorno": [
+      "oficina",
+      "mixto"
+     ],
+     "plataforma": [
+      "web"
+     ],
+     "sin_conexion": true,
+     "temas": [
+      "oscuro",
+      "claro",
+      "ambos"
+     ],
+     "tipo_interfaz": [
+      "formulario_registro"
+     ]
+    },
+    "id": "clasico",
+    "nombre": "Clásico"
+   },
+   {
+    "estado": "borrador",
+    "etiquetas": {
+     "accesibilidad": [
+      "contraste_aa",
+      "nunca_solo_color",
+      "teclado",
+      "objetivo_24"
+     ],
+     "densidad": "alta",
+     "entorno": [
+      "luz_baja",
+      "oficina"
+     ],
+     "plataforma": [
+      "web",
+      "consola_windows"
+     ],
+     "sin_conexion": true,
+     "temas": [
+      "oscuro",
+      "claro",
+      "ambos"
+     ],
+     "tipo_interfaz": [
+      "consola_densa_monitoreo",
+      "panel_tablero"
+     ]
+    },
+    "id": "compacto",
+    "nombre": "Compacto de sala"
+   },
+   {
+    "estado": "borrador",
+    "etiquetas": {
+     "accesibilidad": [
+      "contraste_aaa",
+      "nunca_solo_color",
+      "teclado",
+      "objetivo_44"
+     ],
+     "densidad": "media",
+     "entorno": [
+      "oficina",
+      "mixto"
+     ],
+     "plataforma": [
+      "web",
+      "consola_windows"
+     ],
+     "sin_conexion": true,
+     "temas": [
+      "oscuro",
+      "claro",
+      "ambos"
+     ],
+     "tipo_interfaz": [
+      "consola_densa_monitoreo",
+      "estudio_aprendizaje",
+      "formulario_registro",
+      "panel_tablero"
+     ]
+    },
+    "id": "contraste",
+    "nombre": "Alto contraste"
+   },
+   {
+    "estado": "borrador",
+    "etiquetas": {
+     "accesibilidad": [
+      "contraste_aa",
+      "nunca_solo_color",
+      "teclado",
+      "impresion"
+     ],
+     "densidad": "baja",
+     "entorno": [
+      "oficina"
+     ],
+     "plataforma": [
+      "web"
+     ],
+     "sin_conexion": true,
+     "temas": [
+      "oscuro",
+      "claro",
+      "ambos"
+     ],
+     "tipo_interfaz": [
+      "documento_imprimible"
+     ]
+    },
+    "id": "documento",
+    "nombre": "Documento"
    }
   ],
   "packs": [
+   "accesibilidad",
    "colorimetria",
    "contraste",
    "daltonismo",
@@ -2696,7 +2822,7 @@
   "cerebro": "0.3.0",
   "playbook": "4.0.0"
  },
- "huella": "9ffca25a1e2555dd7922be530bd9a33d2f134dcb16e906e10162f5f320199c7d",
+ "huella": "b336cd246797bdc915b56b68a6d390628fbd7442e5f335d63618cb9776eefc42",
  "intake": [
   {
    "bloque": "A",
